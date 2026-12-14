@@ -11,3 +11,7 @@ print("p8 lines:", p8.count("\n") + 1, "starts ok:", p8.strip().startswith("----
       "key id len:", len(os.environ["ASC_KEY_ID"]), "issuer len:", len(os.environ["ASC_ISSUER_ID"]),
       "key id spaces:", os.environ["ASC_KEY_ID"] != os.environ["ASC_KEY_ID"].strip(),
       "issuer spaces:", os.environ["ASC_ISSUER_ID"] != os.environ["ASC_ISSUER_ID"].strip())
+print("issuer matches ASC page:", os.environ["ASC_ISSUER_ID"] == "af516240-d59c-4477-a41f-af2bc86f893c")
+print("key id matches ASC page:", os.environ["ASC_KEY_ID"] == "89T7S275N4")
+print("p8 line lengths:", [len(l) for l in p8.split("\n")], "trailing spaces:", any(l != l.rstrip() for l in p8.split("\n")),
+      "non-ascii:", any(ord(c) > 127 for c in p8))
