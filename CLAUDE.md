@@ -30,7 +30,7 @@ Bands: A (US/UK/Gulf/JP…) $1.99 / $9.99 / $14.99 · B (mid-income) $0.99 / $4.
 - `ios.yml`: push to `main` → compile + unit tests. Push to branch `testflight` (e.g. `git checkout -B testflight main`, change `release.txt`, force-push) → also archive + upload to TestFlight. Manual run also works (`screenshots: true` runs UI tests → `screenshots` branch).
 - Every run writes a short log to branch `ci-logs` (`latest.txt`, `main.txt`, `testflight.txt`): `git fetch --depth=1 origin ci-logs && git show FETCH_HEAD:testflight.txt`.
 - `asc-run.yml`: push to branch `asc-run` runs `tools/asc_run.sh` with the ASC secrets; output goes to branch `asc-logs` (`latest.txt`). Scripts: `asc_setup.py` (bundle IDs), `asc_products.py` (Pro products + price bands), `asc_launch_setup.py` (price Free, all territories except EU, age rating), `asc_whoami.py` (key check).
-- Runner: repository variable `MAC_RUNNER` (default `xcode-27`, same as RainPulse).
+- Runner: repository variable `MAC_RUNNER` (default `macos-latest`; `xcode-27` often sat queued until GitHub cancelled the job).
 - Signing: cloud-managed automatic signing with the ASC API key (Admin "GitHub" key). The App Group `group.com.neuralorbitx.cleanorbit` had to be created in the developer portal and assigned to both App IDs by hand — without it xcodebuild fails with a misleading "Authentication failed" error.
 
 ## Status (14 Dec 2026)
