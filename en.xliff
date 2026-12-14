@@ -1,0 +1,1328 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="1.2" xsi:schemaLocation="urn:oasis:names:tc:xliff:document:1.2 http://docs.oasis-open.org/xliff/v1.2/os/xliff-core-1.2-strict.xsd">
+  <file original="CleanOrbit/AppShortcuts.xcstrings" source-language="en" target-language="en" datatype="plaintext">
+    <header>
+      <tool tool-id="com.apple.dt.xcode" tool-name="Xcode" tool-version="27.2" build-num="27B52"/>
+    </header>
+    <body>
+      <trans-unit id="Clean my ${target} with ${applicationName}" xml:space="preserve">
+        <source>
+          <mrk mtype="x-set" mid="0">Clean my ${target} with ${applicationName}</mrk>
+          <mrk mtype="x-set" mid="1">Show my ${target} in ${applicationName}</mrk>
+        </source>
+        <target state="new">
+          <mrk mtype="x-set" mid="0">Clean my ${target} with ${applicationName}</mrk>
+          <mrk mtype="x-set" mid="1">Show my ${target} in ${applicationName}</mrk>
+        </target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Clean my photos with ${applicationName}" xml:space="preserve">
+        <source>
+          <mrk mtype="x-set" mid="0">Clean my photos with ${applicationName}</mrk>
+          <mrk mtype="x-set" mid="1">Free up space with ${applicationName}</mrk>
+        </source>
+        <target state="new">
+          <mrk mtype="x-set" mid="0">Clean my photos with ${applicationName}</mrk>
+          <mrk mtype="x-set" mid="1">Free up space with ${applicationName}</mrk>
+        </target>
+        <note/>
+      </trans-unit>
+    </body>
+  </file>
+  <file original="CleanOrbit/InfoPlist.xcstrings" source-language="en" target-language="en" datatype="plaintext">
+    <header>
+      <tool tool-id="com.apple.dt.xcode" tool-name="Xcode" tool-version="27.2" build-num="27B52"/>
+    </header>
+    <body>
+      <trans-unit id="CFBundleDisplayName" xml:space="preserve">
+        <source>CleanOrbit</source>
+        <target state="new">CleanOrbit</target>
+        <note>Bundle display name</note>
+      </trans-unit>
+      <trans-unit id="CFBundleName" xml:space="preserve">
+        <source>CleanOrbit</source>
+        <target state="new">CleanOrbit</target>
+        <note>Bundle name</note>
+      </trans-unit>
+      <trans-unit id="NSPhotoLibraryAddUsageDescription" xml:space="preserve">
+        <source>CleanOrbit saves the smaller copy of a video or photo you choose to compress back to your library.</source>
+        <target state="new">CleanOrbit saves the smaller copy of a video or photo you choose to compress back to your library.</target>
+        <note>Privacy - Photo Library Additions Usage Description</note>
+      </trans-unit>
+      <trans-unit id="NSPhotoLibraryUsageDescription" xml:space="preserve">
+        <source>CleanOrbit looks at your photos and videos on your iPhone to find duplicates, blurry shots, screenshots and big videos you can remove. Nothing leaves your phone.</source>
+        <target state="new">CleanOrbit looks at your photos and videos on your iPhone to find duplicates, blurry shots, screenshots and big videos you can remove. Nothing leaves your phone.</target>
+        <note>Privacy - Photo Library Usage Description</note>
+      </trans-unit>
+    </body>
+  </file>
+  <file original="Shared/InfoPlist.xcstrings" source-language="en" target-language="en" datatype="plaintext">
+    <header>
+      <tool tool-id="com.apple.dt.xcode" tool-name="Xcode" tool-version="27.2" build-num="27B52"/>
+    </header>
+    <body>
+      <trans-unit id="CFBundleDisplayName" xml:space="preserve">
+        <source>CleanOrbit</source>
+        <target state="new">CleanOrbit</target>
+        <note>Bundle display name</note>
+      </trans-unit>
+      <trans-unit id="CFBundleName" xml:space="preserve">
+        <source>CleanOrbitWidget</source>
+        <target state="new">CleanOrbitWidget</target>
+        <note>Bundle name</note>
+      </trans-unit>
+    </body>
+  </file>
+  <file original="Shared/Localizable.xcstrings" source-language="en" target-language="en" datatype="plaintext">
+    <header>
+      <tool tool-id="com.apple.dt.xcode" tool-name="Xcode" tool-version="27.2" build-num="27B52"/>
+    </header>
+    <body>
+      <trans-unit id="" xml:space="preserve">
+        <source/>
+        <target state="new"/>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%@ free" xml:space="preserve">
+        <source>%@ free</source>
+        <target state="new">%@ free</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%@ free of %@" xml:space="preserve">
+        <source>%1$@ free of %2$@</source>
+        <target state="new">%1$@ free of %2$@</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%@ freed so far" xml:space="preserve">
+        <source>%@ freed so far</source>
+        <target state="new">%@ freed so far</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%@ plan" xml:space="preserve">
+        <source>%@ plan</source>
+        <target state="new">%@ plan</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%@, then %@ a year. Cancel any time in Settings. We remind you 2 days before the trial ends." xml:space="preserve">
+        <source>%1$@, then %2$@ a year. Cancel any time in Settings. We remind you 2 days before the trial ends.</source>
+        <target state="new">%1$@, then %2$@ a year. Cancel any time in Settings. We remind you 2 days before the trial ends.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%lld" xml:space="preserve">
+        <source>%lld</source>
+        <target state="new">%lld</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%lld face samples" xml:space="preserve">
+        <source>%lld face samples</source>
+        <target state="new">%lld face samples</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%lld items" xml:space="preserve">
+        <source>%lld items</source>
+        <target state="new">%lld items</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%lld items waiting in the Safe Bin" xml:space="preserve">
+        <source>%lld items waiting in the Safe Bin</source>
+        <target state="new">%lld items waiting in the Safe Bin</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%lld of %lld today" xml:space="preserve">
+        <source>%1$lld of %2$lld today</source>
+        <target state="new">%1$lld of %2$lld today</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%lld photos and videos cleared" xml:space="preserve">
+        <source>%lld photos and videos cleared</source>
+        <target state="new">%lld photos and videos cleared</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%lld photos · %lld videos · %lld only in iCloud" xml:space="preserve">
+        <source>%1$lld photos · %2$lld videos · %3$lld only in iCloud</source>
+        <target state="new">%1$lld photos · %2$lld videos · %3$lld only in iCloud</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%lld photos · %lld videos · all on this iPhone" xml:space="preserve">
+        <source>%1$lld photos · %2$lld videos · all on this iPhone</source>
+        <target state="new">%1$lld photos · %2$lld videos · all on this iPhone</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%lld reviewed · %lld in Safe Bin" xml:space="preserve">
+        <source>%1$lld reviewed · %2$lld in Safe Bin</source>
+        <target state="new">%1$lld reviewed · %2$lld in Safe Bin</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%lld%%" xml:space="preserve">
+        <source>%lld%%</source>
+        <target state="new">%lld%%</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%lld-%@ free trial" xml:space="preserve">
+        <source>%1$lld-%2$@ free trial</source>
+        <target state="new">%1$lld-%2$@ free trial</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%lld-day streak" xml:space="preserve">
+        <source>%lld-day streak</source>
+        <target state="new">%lld-day streak</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="0" xml:space="preserve">
+        <source>0</source>
+        <target state="new">0</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="A smaller copy is saved with the same date and place. The original goes to the Safe Bin." xml:space="preserve">
+        <source>A smaller copy is saved with the same date and place. The original goes to the Safe Bin.</source>
+        <target state="new">A smaller copy is saved with the same date and place. The original goes to the Safe Bin.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Add a person" xml:space="preserve">
+        <source>Add a person</source>
+        <target state="new">Add a person</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="After cleaning" xml:space="preserve">
+        <source>After cleaning</source>
+        <target state="new">After cleaning</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="All" xml:space="preserve">
+        <source>All</source>
+        <target state="new">All</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="All caught up" xml:space="preserve">
+        <source>All caught up</source>
+        <target state="new">All caught up</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Allow Access" xml:space="preserve">
+        <source>Allow Access</source>
+        <target state="new">Allow Access</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Allow Photo Access" xml:space="preserve">
+        <source>Allow Photo Access</source>
+        <target state="new">Allow Photo Access</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Allow photo access" xml:space="preserve">
+        <source>Allow photo access</source>
+        <target state="new">Allow photo access</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="App Space Guide" xml:space="preserve">
+        <source>App Space Guide</source>
+        <target state="new">App Space Guide</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="BEST VALUE" xml:space="preserve">
+        <source>BEST VALUE</source>
+        <target state="new">BEST VALUE</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="BIN" xml:space="preserve">
+        <source>BIN</source>
+        <target state="new">BIN</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Balanced" xml:space="preserve">
+        <source>Balanced</source>
+        <target state="new">Balanced</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Best" xml:space="preserve">
+        <source>Best</source>
+        <target state="new">Best</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Best shots and favourites are always kept. Nothing is deleted until you empty the Safe Bin." xml:space="preserve">
+        <source>Best shots and favourites are always kept. Nothing is deleted until you empty the Safe Bin.</source>
+        <target state="new">Best shots and favourites are always kept. Nothing is deleted until you empty the Safe Bin.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Biggest videos first. Compress or remove." xml:space="preserve">
+        <source>Biggest videos first. Compress or remove.</source>
+        <target state="new">Biggest videos first. Compress or remove.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Billed monthly, cancel any time" xml:space="preserve">
+        <source>Billed monthly, cancel any time</source>
+        <target state="new">Billed monthly, cancel any time</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Blurry Photos" xml:space="preserve">
+        <source>Blurry Photos</source>
+        <target state="new">Blurry Photos</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Bursts" xml:space="preserve">
+        <source>Bursts</source>
+        <target state="new">Bursts</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Cancel" xml:space="preserve">
+        <source>Cancel</source>
+        <target state="new">Cancel</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Category" xml:space="preserve">
+        <source>Category</source>
+        <target state="new">Category</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Change your plan in Settings → your name → iCloud → Manage Plan." xml:space="preserve">
+        <source>Change your plan in Settings → your name → iCloud → Manage Plan.</source>
+        <target state="new">Change your plan in Settings → your name → iCloud → Manage Plan.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Check your backup: Settings → your name → iCloud → iCloud Backup → Back Up Now." xml:space="preserve">
+        <source>Check your backup: Settings → your name → iCloud → iCloud Backup → Back Up Now.</source>
+        <target state="new">Check your backup: Settings → your name → iCloud → iCloud Backup → Back Up Now.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Checking on your iPhone. Nothing is uploaded." xml:space="preserve">
+        <source>Checking on your iPhone. Nothing is uploaded.</source>
+        <target state="new">Checking on your iPhone. Nothing is uploaded.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Checking protected people…" xml:space="preserve">
+        <source>Checking protected people…</source>
+        <target state="new">Checking protected people…</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Choose 1–5 clear photos of someone — your children, parents, partner. CleanOrbit will never suggest removing photos where it sees their face. Faces are matched on your iPhone and never uploaded." xml:space="preserve">
+        <source>Choose 1–5 clear photos of someone — your children, parents, partner. CleanOrbit will never suggest removing photos where it sees their face. Faces are matched on your iPhone and never uploaded.</source>
+        <target state="new">Choose 1–5 clear photos of someone — your children, parents, partner. CleanOrbit will never suggest removing photos where it sees their face. Faces are matched on your iPhone and never uploaded.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Choose Photos → Full Access." xml:space="preserve">
+        <source>Choose Photos → Full Access.</source>
+        <target state="new">Choose Photos → Full Access.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Clean" xml:space="preserve">
+        <source>Clean</source>
+        <target state="new">Clean</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Clean Photos" xml:space="preserve">
+        <source>Clean Photos</source>
+        <target state="new">Clean Photos</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Clean a Category" xml:space="preserve">
+        <source>Clean a Category</source>
+        <target state="new">Clean a Category</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Clean a category" xml:space="preserve">
+        <source>Clean a category</source>
+        <target state="new">Clean a category</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Clean my photos" xml:space="preserve">
+        <source>Clean my photos</source>
+        <target state="new">Clean my photos</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Clean up first with CleanOrbit, so your backup is smaller and faster." xml:space="preserve">
+        <source>Clean up first with CleanOrbit, so your backup is smaller and faster.</source>
+        <target state="new">Clean up first with CleanOrbit, so your backup is smaller and faster.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Clean-up" xml:space="preserve">
+        <source>Clean-up</source>
+        <target state="new">Clean-up</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="CleanOrbit" xml:space="preserve">
+        <source>CleanOrbit</source>
+        <target state="new">CleanOrbit</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="CleanOrbit %@ · by NeuralOrbitX" xml:space="preserve">
+        <source>CleanOrbit %@ · by NeuralOrbitX</source>
+        <target state="new">CleanOrbit %@ · by NeuralOrbitX</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="CleanOrbit Pro" xml:space="preserve">
+        <source>CleanOrbit Pro</source>
+        <target state="new">CleanOrbit Pro</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="CleanOrbit Pro is active" xml:space="preserve">
+        <source>CleanOrbit Pro is active</source>
+        <target state="new">CleanOrbit Pro is active</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="CleanOrbit can free" xml:space="preserve">
+        <source>CleanOrbit can free</source>
+        <target state="new">CleanOrbit can free</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="CleanOrbit finds duplicates, blurry shots, old screenshots, forwards and big videos. You decide what goes." xml:space="preserve">
+        <source>CleanOrbit finds duplicates, blurry shots, old screenshots, forwards and big videos. You decide what goes.</source>
+        <target state="new">CleanOrbit finds duplicates, blurry shots, old screenshots, forwards and big videos. You decide what goes.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="CleanOrbit needs to see your photos and videos to find what you can remove. Everything is checked on your iPhone. Nothing is uploaded." xml:space="preserve">
+        <source>CleanOrbit needs to see your photos and videos to find what you can remove. Everything is checked on your iPhone. Nothing is uploaded.</source>
+        <target state="new">CleanOrbit needs to see your photos and videos to find what you can remove. Everything is checked on your iPhone. Nothing is uploaded.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Close" xml:space="preserve">
+        <source>Close</source>
+        <target state="new">Close</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Compress" xml:space="preserve">
+        <source>Compress</source>
+        <target state="new">Compress</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Compress video" xml:space="preserve">
+        <source>Compress video</source>
+        <target state="new">Compress video</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Contact support" xml:space="preserve">
+        <source>Contact support</source>
+        <target state="new">Contact support</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Continue" xml:space="preserve">
+        <source>Continue</source>
+        <target state="new">Continue</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Convert %lld to still photos" xml:space="preserve">
+        <source>Convert %lld to still photos</source>
+        <target state="new">Convert %lld to still photos</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Converting…" xml:space="preserve">
+        <source>Converting…</source>
+        <target state="new">Converting…</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Current plan" xml:space="preserve">
+        <source>Current plan</source>
+        <target state="new">Current plan</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Delete %lld · free %@" xml:space="preserve">
+        <source>Delete %1$lld · free %2$@</source>
+        <target state="new">Delete %1$lld · free %2$@</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Deleted items stay in Recently Deleted for 30 days" xml:space="preserve">
+        <source>Deleted items stay in Recently Deleted for 30 days</source>
+        <target state="new">Deleted items stay in Recently Deleted for 30 days</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Deleting…" xml:space="preserve">
+        <source>Deleting…</source>
+        <target state="new">Deleting…</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Done" xml:space="preserve">
+        <source>Done</source>
+        <target state="new">Done</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Duplicates" xml:space="preserve">
+        <source>Duplicates</source>
+        <target state="new">Duplicates</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Everything is checked on your iPhone" xml:space="preserve">
+        <source>Everything is checked on your iPhone</source>
+        <target state="new">Everything is checked on your iPhone</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Everything is checked on your iPhone. No account, no ads, no uploads. Deleted items stay in Recently Deleted for 30 days." xml:space="preserve">
+        <source>Everything is checked on your iPhone. No account, no ads, no uploads. Deleted items stay in Recently Deleted for 30 days.</source>
+        <target state="new">Everything is checked on your iPhone. No account, no ads, no uploads. Deleted items stay in Recently Deleted for 30 days.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Exact copies. One is kept." xml:space="preserve">
+        <source>Exact copies. One is kept.</source>
+        <target state="new">Exact copies. One is kept.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Expired Screenshots" xml:space="preserve">
+        <source>Expired Screenshots</source>
+        <target state="new">Expired Screenshots</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Family Sharing: one purchase covers up to 6 people" xml:space="preserve">
+        <source>Family Sharing: one purchase covers up to 6 people</source>
+        <target state="new">Family Sharing: one purchase covers up to 6 people</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Favourite" xml:space="preserve">
+        <source>Favourite</source>
+        <target state="new">Favourite</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Find this in Settings → your name → iCloud." xml:space="preserve">
+        <source>Find this in Settings → your name → iCloud.</source>
+        <target state="new">Find this in Settings → your name → iCloud.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Finding similar shots…" xml:space="preserve">
+        <source>Finding similar shots…</source>
+        <target state="new">Finding similar shots…</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="For your privacy, iOS does not let any app look inside other apps. So CleanOrbit can't clean apps for you — but here is the fastest way to do it yourself." xml:space="preserve">
+        <source>For your privacy, iOS does not let any app look inside other apps. So CleanOrbit can't clean apps for you — but here is the fastest way to do it yourself.</source>
+        <target state="new">For your privacy, iOS does not let any app look inside other apps. So CleanOrbit can't clean apps for you — but here is the fastest way to do it yourself.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Found %@" xml:space="preserve">
+        <source>Found %@</source>
+        <target state="new">Found %@</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Free plan: %lld of %lld deletions left today. Deleted items stay in Recently Deleted for 30 days." xml:space="preserve">
+        <source>Free plan: %1$lld of %2$lld deletions left today. Deleted items stay in Recently Deleted for 30 days.</source>
+        <target state="new">Free plan: %1$lld of %2$lld deletions left today. Deleted items stay in Recently Deleted for 30 days.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Free plan: 50 deletions a day. Go Pro for unlimited, or come back tomorrow." xml:space="preserve">
+        <source>Free plan: 50 deletions a day. Go Pro for unlimited, or come back tomorrow.</source>
+        <target state="new">Free plan: 50 deletions a day. Go Pro for unlimited, or come back tomorrow.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Free space without losing anything" xml:space="preserve">
+        <source>Free space without losing anything</source>
+        <target state="new">Free space without losing anything</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Free up" xml:space="preserve">
+        <source>Free up</source>
+        <target state="new">Free up</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Free up %@" xml:space="preserve">
+        <source>Free up %@</source>
+        <target state="new">Free up %@</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Free up space in minutes" xml:space="preserve">
+        <source>Free up space in minutes</source>
+        <target state="new">Free up space in minutes</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Get CleanOrbit Pro" xml:space="preserve">
+        <source>Get CleanOrbit Pro</source>
+        <target state="new">Get CleanOrbit Pro</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Getting a new iPhone or selling this one?" xml:space="preserve">
+        <source>Getting a new iPhone or selling this one?</source>
+        <target state="new">Getting a new iPhone or selling this one?</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Good-morning cards, quotes, memes, stickers and forwarded videos." xml:space="preserve">
+        <source>Good-morning cards, quotes, memes, stickers and forwarded videos.</source>
+        <target state="new">Good-morning cards, quotes, memes, stickers and forwarded videos.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Help" xml:space="preserve">
+        <source>Help</source>
+        <target state="new">Help</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="High quality" xml:space="preserve">
+        <source>High quality</source>
+        <target state="new">High quality</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="I just freed" xml:space="preserve">
+        <source>I just freed</source>
+        <target state="new">I just freed</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="In Safe Bin" xml:space="preserve">
+        <source>In Safe Bin</source>
+        <target state="new">In Safe Bin</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="In WhatsApp, open Settings → Storage and Data → Manage Storage." xml:space="preserve">
+        <source>In WhatsApp, open Settings → Storage and Data → Manage Storage.</source>
+        <target state="new">In WhatsApp, open Settings → Storage and Data → Manage Storage.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Items you choose to remove wait here. Nothing is deleted until you empty the bin." xml:space="preserve">
+        <source>Items you choose to remove wait here. Nothing is deleted until you empty the bin.</source>
+        <target state="new">Items you choose to remove wait here. Nothing is deleted until you empty the bin.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Just %@ a month, billed yearly" xml:space="preserve">
+        <source>Just %@ a month, billed yearly</source>
+        <target state="new">Just %@ a month, billed yearly</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="KEEP" xml:space="preserve">
+        <source>KEEP</source>
+        <target state="new">KEEP</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Keep" xml:space="preserve">
+        <source>Keep</source>
+        <target state="new">Keep</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Keep Pro and do nothing, or cancel any time in Settings → your name → Subscriptions." xml:space="preserve">
+        <source>Keep Pro and do nothing, or cancel any time in Settings → your name → Subscriptions.</source>
+        <target state="new">Keep Pro and do nothing, or cancel any time in Settings → your name → Subscriptions.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Keep the best shot of each burst." xml:space="preserve">
+        <source>Keep the best shot of each burst.</source>
+        <target state="new">Keep the best shot of each burst.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Keep this one" xml:space="preserve">
+        <source>Keep this one</source>
+        <target state="new">Keep this one</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Keeps each photo, drops its short video. Saves about %@." xml:space="preserve">
+        <source>Keeps each photo, drops its short video. Saves about %@.</source>
+        <target state="new">Keeps each photo, drops its short video. Saves about %@.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Large Videos" xml:space="preserve">
+        <source>Large Videos</source>
+        <target state="new">Large Videos</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Lifetime" xml:space="preserve">
+        <source>Lifetime</source>
+        <target state="new">Lifetime</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Live Photos" xml:space="preserve">
+        <source>Live Photos</source>
+        <target state="new">Live Photos</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Look closer" xml:space="preserve">
+        <source>Look closer</source>
+        <target state="new">Look closer</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Look-alike shots. We pick the best one." xml:space="preserve">
+        <source>Look-alike shots. We pick the best one.</source>
+        <target state="new">Look-alike shots. We pick the best one.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Looking at your photos…" xml:space="preserve">
+        <source>Looking at your photos…</source>
+        <target state="new">Looking at your photos…</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Made %lld still photos. The Live versions are in the Safe Bin." xml:space="preserve">
+        <source>Made %lld still photos. The Live versions are in the Safe Bin.</source>
+        <target state="new">Made %lld still photos. The Live versions are in the Safe Bin.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Manage or cancel subscription" xml:space="preserve">
+        <source>Manage or cancel subscription</source>
+        <target state="new">Manage or cancel subscription</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Messages: Settings → Apps → Messages → Keep Messages → 1 Year." xml:space="preserve">
+        <source>Messages: Settings → Apps → Messages → Keep Messages → 1 Year.</source>
+        <target state="new">Messages: Settings → Apps → Messages → Keep Messages → 1 Year.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Monthly" xml:space="preserve">
+        <source>Monthly</source>
+        <target state="new">Monthly</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="More" xml:space="preserve">
+        <source>More</source>
+        <target state="new">More</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Move %lld to Safe Bin · %@" xml:space="preserve">
+        <source>Move %1$lld to Safe Bin · %2$@</source>
+        <target state="new">Move %1$lld to Safe Bin · %2$@</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Move to Safe Bin" xml:space="preserve">
+        <source>Move to Safe Bin</source>
+        <target state="new">Move to Safe Bin</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Moving to a new iPhone? Hold it next to this one and follow Quick Start." xml:space="preserve">
+        <source>Moving to a new iPhone? Hold it next to this one and follow Quick Start.</source>
+        <target state="new">Moving to a new iPhone? Hold it next to this one and follow Quick Start.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Music, podcasts and streaming apps: delete downloaded episodes and songs you've finished." xml:space="preserve">
+        <source>Music, podcasts and streaming apps: delete downloaded episodes and songs you've finished.</source>
+        <target state="new">Music, podcasts and streaming apps: delete downloaded episodes and songs you've finished.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Name" xml:space="preserve">
+        <source>Name</source>
+        <target state="new">Name</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="No account, no ads, no tracking" xml:space="preserve">
+        <source>No account, no ads, no tracking</source>
+        <target state="new">No account, no ads, no tracking</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="No ads · No account · 100% on-device" xml:space="preserve">
+        <source>No ads · No account · 100% on-device</source>
+        <target state="new">No ads · No account · 100% on-device</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="No clear face was found. Try photos where the face is large and well lit." xml:space="preserve">
+        <source>No clear face was found. Try photos where the face is large and well lit.</source>
+        <target state="new">No clear face was found. Try photos where the face is large and well lit.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="No one yet" xml:space="preserve">
+        <source>No one yet</source>
+        <target state="new">No one yet</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="No weekly charges. Ever." xml:space="preserve">
+        <source>No weekly charges. Ever.</source>
+        <target state="new">No weekly charges. Ever.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Not enough yet to move to a smaller plan. Every bit you free still delays your next upgrade." xml:space="preserve">
+        <source>Not enough yet to move to a smaller plan. Every bit you free still delays your next upgrade.</source>
+        <target state="new">Not enough yet to move to a smaller plan. Every bit you free still delays your next upgrade.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Nothing to clean here" xml:space="preserve">
+        <source>Nothing to clean here</source>
+        <target state="new">Nothing to clean here</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="OK" xml:space="preserve">
+        <source>OK</source>
+        <target state="new">OK</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="OTPs, tickets and delivery updates for things already past." xml:space="preserve">
+        <source>OTPs, tickets and delivery updates for things already past.</source>
+        <target state="new">OTPs, tickets and delivery updates for things already past.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Old screenshots you may not need." xml:space="preserve">
+        <source>Old screenshots you may not need.</source>
+        <target state="new">Old screenshots you may not need.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Older than 1 year" xml:space="preserve">
+        <source>Older than 1 year</source>
+        <target state="new">Older than 1 year</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Older than 30 days" xml:space="preserve">
+        <source>Older than 30 days</source>
+        <target state="new">Older than 30 days</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Oldest first" xml:space="preserve">
+        <source>Oldest first</source>
+        <target state="new">Oldest first</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="On this day" xml:space="preserve">
+        <source>On this day</source>
+        <target state="new">On this day</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="One minute a day keeps your library tidy" xml:space="preserve">
+        <source>One minute a day keeps your library tidy</source>
+        <target state="new">One minute a day keeps your library tidy</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Open Settings" xml:space="preserve">
+        <source>Open Settings</source>
+        <target state="new">Open Settings</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Open Settings → General → iPhone Storage." xml:space="preserve">
+        <source>Open Settings → General → iPhone Storage.</source>
+        <target state="new">Open Settings → General → iPhone Storage.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Opens CleanOrbit to see what you can free up." xml:space="preserve">
+        <source>Opens CleanOrbit to see what you can free up.</source>
+        <target state="new">Opens CleanOrbit to see what you can free up.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Opens one CleanOrbit category so you can review it." xml:space="preserve">
+        <source>Opens one CleanOrbit category so you can review it.</source>
+        <target state="new">Opens one CleanOrbit category so you can review it.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Other quick wins" xml:space="preserve">
+        <source>Other quick wins</source>
+        <target state="new">Other quick wins</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Out of focus or shaky." xml:space="preserve">
+        <source>Out of focus or shaky.</source>
+        <target state="new">Out of focus or shaky.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Pay once, keep Pro forever" xml:space="preserve">
+        <source>Pay once, keep Pro forever</source>
+        <target state="new">Pay once, keep Pro forever</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Pick another source, or come back tomorrow." xml:space="preserve">
+        <source>Pick another source, or come back tomorrow.</source>
+        <target state="new">Pick another source, or come back tomorrow.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Please wait…" xml:space="preserve">
+        <source>Please wait…</source>
+        <target state="new">Please wait…</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Privacy" xml:space="preserve">
+        <source>Privacy</source>
+        <target state="new">Privacy</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Privacy policy" xml:space="preserve">
+        <source>Privacy policy</source>
+        <target state="new">Privacy policy</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Private and honest" xml:space="preserve">
+        <source>Private and honest</source>
+        <target state="new">Private and honest</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Protect People" xml:space="preserve">
+        <source>Protect People</source>
+        <target state="new">Protect People</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Protect as many people as you like" xml:space="preserve">
+        <source>Protect as many people as you like</source>
+        <target state="new">Protect as many people as you like</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Protect more people with Pro" xml:space="preserve">
+        <source>Protect more people with Pro</source>
+        <target state="new">Protect more people with Pro</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Protected" xml:space="preserve">
+        <source>Protected</source>
+        <target state="new">Protected</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Pull down on the main screen to scan again later." xml:space="preserve">
+        <source>Pull down on the main screen to scan again later.</source>
+        <target state="new">Pull down on the main screen to scan again later.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Put all back" xml:space="preserve">
+        <source>Put all back</source>
+        <target state="new">Put all back</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Put back" xml:space="preserve">
+        <source>Put back</source>
+        <target state="new">Put back</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Random" xml:space="preserve">
+        <source>Random</source>
+        <target state="new">Random</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Reading faces…" xml:space="preserve">
+        <source>Reading faces…</source>
+        <target state="new">Reading faces…</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Reading your library…" xml:space="preserve">
+        <source>Reading your library…</source>
+        <target state="new">Reading your library…</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Rescan everything from scratch" xml:space="preserve">
+        <source>Rescan everything from scratch</source>
+        <target state="new">Rescan everything from scratch</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Restore" xml:space="preserve">
+        <source>Restore</source>
+        <target state="new">Restore</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Restore purchases" xml:space="preserve">
+        <source>Restore purchases</source>
+        <target state="new">Restore purchases</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Review large files and busy chats, and delete what you don't need." xml:space="preserve">
+        <source>Review large files and busy chats, and delete what you don't need.</source>
+        <target state="new">Review large files and busy chats, and delete what you don't need.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Run a new scan after adding someone." xml:space="preserve">
+        <source>Run a new scan after adding someone.</source>
+        <target state="new">Run a new scan after adding someone.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Safari: Settings → Apps → Safari → Clear History and Website Data." xml:space="preserve">
+        <source>Safari: Settings → Apps → Safari → Clear History and Website Data.</source>
+        <target state="new">Safari: Settings → Apps → Safari → Clear History and Website Data.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Safe Bin" xml:space="preserve">
+        <source>Safe Bin</source>
+        <target state="new">Safe Bin</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Save" xml:space="preserve">
+        <source>Save</source>
+        <target state="new">Save</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Saved a smaller copy. The original is in the Safe Bin — empty it to free %@." xml:space="preserve">
+        <source>Saved a smaller copy. The original is in the Safe Bin — empty it to free %@.</source>
+        <target state="new">Saved a smaller copy. The original is in the Safe Bin — empty it to free %@.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Scan my photos" xml:space="preserve">
+        <source>Scan my photos</source>
+        <target state="new">Scan my photos</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Screen Recordings" xml:space="preserve">
+        <source>Screen Recordings</source>
+        <target state="new">Screen Recordings</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Screen recordings older than 30 days" xml:space="preserve">
+        <source>Screen recordings older than 30 days</source>
+        <target state="new">Screen recordings older than 30 days</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Screen recordings you made." xml:space="preserve">
+        <source>Screen recordings you made.</source>
+        <target state="new">Screen recordings you made.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Screenshots" xml:space="preserve">
+        <source>Screenshots</source>
+        <target state="new">Screenshots</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Screenshots older than 30 days" xml:space="preserve">
+        <source>Screenshots older than 30 days</source>
+        <target state="new">Screenshots older than 30 days</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="See free space and how much CleanOrbit can free up." xml:space="preserve">
+        <source>See free space and how much CleanOrbit can free up.</source>
+        <target state="new">See free space and how much CleanOrbit can free up.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="See which apps are biggest" xml:space="preserve">
+        <source>See which apps are biggest</source>
+        <target state="new">See which apps are biggest</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Select All" xml:space="preserve">
+        <source>Select All</source>
+        <target state="new">Select All</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Select None" xml:space="preserve">
+        <source>Select None</source>
+        <target state="new">Select None</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Selling or giving it away? Settings → General → Transfer or Reset iPhone → Erase All Content and Settings." xml:space="preserve">
+        <source>Selling or giving it away? Settings → General → Transfer or Reset iPhone → Erase All Content and Settings.</source>
+        <target state="new">Selling or giving it away? Settings → General → Transfer or Reset iPhone → Erase All Content and Settings.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Share" xml:space="preserve">
+        <source>Share</source>
+        <target state="new">Share</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Show" xml:space="preserve">
+        <source>Show</source>
+        <target state="new">Show</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Similar Photos" xml:space="preserve">
+        <source>Similar Photos</source>
+        <target state="new">Similar Photos</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Smallest" xml:space="preserve">
+        <source>Smallest</source>
+        <target state="new">Smallest</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Smart Clean" xml:space="preserve">
+        <source>Smart Clean</source>
+        <target state="new">Smart Clean</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Someone special" xml:space="preserve">
+        <source>Someone special</source>
+        <target state="new">Someone special</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Source" xml:space="preserve">
+        <source>Source</source>
+        <target state="new">Source</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Space used: %lld GB" xml:space="preserve">
+        <source>Space used: %lld GB</source>
+        <target state="new">Space used: %lld GB</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Start free trial" xml:space="preserve">
+        <source>Start free trial</source>
+        <target state="new">Start free trial</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Starting…" xml:space="preserve">
+        <source>Starting…</source>
+        <target state="new">Starting…</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Still 100% on your iPhone. No ads, no account." xml:space="preserve">
+        <source>Still 100% on your iPhone. No ads, no account.</source>
+        <target state="new">Still 100% on your iPhone. No ads, no account.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Storage" xml:space="preserve">
+        <source>Storage</source>
+        <target state="new">Storage</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Storage %lld percent used" xml:space="preserve">
+        <source>Storage %lld percent used</source>
+        <target state="new">Storage %lld percent used</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Swipe" xml:space="preserve">
+        <source>Swipe</source>
+        <target state="new">Swipe</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Swipe %lld/%lld today" xml:space="preserve">
+        <source>Swipe %1$lld/%2$lld today</source>
+        <target state="new">Swipe %1$lld/%2$lld today</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Tap an app to see its size and its documents and data." xml:space="preserve">
+        <source>Tap an app to see its size and its documents and data.</source>
+        <target state="new">Tap an app to see its size and its documents and data.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Tap to choose. Touch and hold a photo to keep it instead." xml:space="preserve">
+        <source>Tap to choose. Touch and hold a photo to keep it instead.</source>
+        <target state="new">Tap to choose. Touch and hold a photo to keep it instead.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Terms" xml:space="preserve">
+        <source>Terms</source>
+        <target state="new">Terms</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="The App Store could not verify this purchase." xml:space="preserve">
+        <source>The App Store could not verify this purchase.</source>
+        <target state="new">The App Store could not verify this purchase.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="The App Store is not reachable right now. Please try again." xml:space="preserve">
+        <source>The App Store is not reachable right now. Please try again.</source>
+        <target state="new">The App Store is not reachable right now. Please try again.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="The photo could not be read." xml:space="preserve">
+        <source>The photo could not be read.</source>
+        <target state="new">The photo could not be read.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="The video could not be compressed." xml:space="preserve">
+        <source>The video could not be compressed.</source>
+        <target state="new">The video could not be compressed.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="This item is no longer in your library." xml:space="preserve">
+        <source>This item is no longer in your library.</source>
+        <target state="new">This item is no longer in your library.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="This video is already small. Compressing would not save space." xml:space="preserve">
+        <source>This video is already small. Compressing would not save space.</source>
+        <target state="new">This video is already small. Compressing would not save space.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Today's goal done" xml:space="preserve">
+        <source>Today's goal done</source>
+        <target state="new">Today's goal done</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Today's swipe done" xml:space="preserve">
+        <source>Today's swipe done</source>
+        <target state="new">Today's swipe done</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Tools" xml:space="preserve">
+        <source>Tools</source>
+        <target state="new">Tools</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Try again" xml:space="preserve">
+        <source>Try again</source>
+        <target state="new">Try again</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Turn into still photos to save space." xml:space="preserve">
+        <source>Turn into still photos to save space.</source>
+        <target state="new">Turn into still photos to save space.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Turn off “Save to Photos” in WhatsApp → Settings → Chats so forwards stop filling your camera roll." xml:space="preserve">
+        <source>Turn off “Save to Photos” in WhatsApp → Settings → Chats so forwards stop filling your camera roll.</source>
+        <target state="new">Turn off “Save to Photos” in WhatsApp → Settings → Chats so forwards stop filling your camera roll.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Turn on “Offload Unused Apps” at the top of iPhone Storage." xml:space="preserve">
+        <source>Turn on “Offload Unused Apps” at the top of iPhone Storage.</source>
+        <target state="new">Turn on “Offload Unused Apps” at the top of iPhone Storage.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Undo" xml:space="preserve">
+        <source>Undo</source>
+        <target state="new">Undo</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Unlimited deletions every day" xml:space="preserve">
+        <source>Unlimited deletions every day</source>
+        <target state="new">Unlimited deletions every day</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Unlimited video compression and Live Photo conversion" xml:space="preserve">
+        <source>Unlimited video compression and Live Photo conversion</source>
+        <target state="new">Unlimited video compression and Live Photo conversion</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Use CleanOrbit's WhatsApp Forwards to clear the ones already saved." xml:space="preserve">
+        <source>Use CleanOrbit's WhatsApp Forwards to clear the ones already saved.</source>
+        <target state="new">Use CleanOrbit's WhatsApp Forwards to clear the ones already saved.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Videos" xml:space="preserve">
+        <source>Videos</source>
+        <target state="new">Videos</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Wait for the list to load. The biggest apps are at the top." xml:space="preserve">
+        <source>Wait for the list to load. The biggest apps are at the top.</source>
+        <target state="new">Wait for the list to load. The biggest apps are at the top.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Want to see the saving? Enter the monthly prices shown in Manage Plan:" xml:space="preserve">
+        <source>Want to see the saving? Enter the monthly prices shown in Manage Plan:</source>
+        <target state="new">Want to see the saving? Enter the monthly prices shown in Manage Plan:</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="WhatsApp Forwards" xml:space="preserve">
+        <source>WhatsApp Forwards</source>
+        <target state="new">WhatsApp Forwards</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="WhatsApp forwards" xml:space="preserve">
+        <source>WhatsApp forwards</source>
+        <target state="new">WhatsApp forwards</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="WhatsApp uses lots of space" xml:space="preserve">
+        <source>WhatsApp uses lots of space</source>
+        <target state="new">WhatsApp uses lots of space</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Who is this?" xml:space="preserve">
+        <source>Who is this?</source>
+        <target state="new">Who is this?</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Yearly" xml:space="preserve">
+        <source>Yearly</source>
+        <target state="new">Yearly</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="You could fit in the %@ plan and pay less every month." xml:space="preserve">
+        <source>You could fit in the %@ plan and pay less every month.</source>
+        <target state="new">You could fit in the %@ plan and pay less every month.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="You would use" xml:space="preserve">
+        <source>You would use</source>
+        <target state="new">You would use</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="You'd save %@ a year" xml:space="preserve">
+        <source>You'd save %@ a year</source>
+        <target state="new">You'd save %@ a year</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Your CleanOrbit trial ends in 2 days" xml:space="preserve">
+        <source>Your CleanOrbit trial ends in 2 days</source>
+        <target state="new">Your CleanOrbit trial ends in 2 days</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Your Safe Bin is empty" xml:space="preserve">
+        <source>Your Safe Bin is empty</source>
+        <target state="new">Your Safe Bin is empty</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Your iCloud" xml:space="preserve">
+        <source>Your iCloud</source>
+        <target state="new">Your iCloud</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Your library is tidy" xml:space="preserve">
+        <source>Your library is tidy</source>
+        <target state="new">Your library is tidy</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Your photos count against your iCloud plan. Cleaning up may let you move to a smaller, cheaper plan." xml:space="preserve">
+        <source>Your photos count against your iCloud plan. Cleaning up may let you move to a smaller, cheaper plan.</source>
+        <target state="new">Your photos count against your iCloud plan. Cleaning up may let you move to a smaller, cheaper plan.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Your plan now" xml:space="preserve">
+        <source>Your plan now</source>
+        <target state="new">Your plan now</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="blurry photos" xml:space="preserve">
+        <source>blurry photos</source>
+        <target state="new">blurry photos</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="day" xml:space="preserve">
+        <source>day</source>
+        <target state="new">day</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="days" xml:space="preserve">
+        <source>days</source>
+        <target state="new">days</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="duplicates" xml:space="preserve">
+        <source>duplicates</source>
+        <target state="new">duplicates</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="expired screenshots" xml:space="preserve">
+        <source>expired screenshots</source>
+        <target state="new">expired screenshots</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="free" xml:space="preserve">
+        <source>free</source>
+        <target state="new">free</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="iCloud Bill Saver" xml:space="preserve">
+        <source>iCloud Bill Saver</source>
+        <target state="new">iCloud Bill Saver</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="iOS removes apps you don't use but keeps their data. Tap the icon to bring one back." xml:space="preserve">
+        <source>iOS removes apps you don't use but keeps their data. Tap the icon to bring one back.</source>
+        <target state="new">iOS removes apps you don't use but keeps their data. Tap the icon to bring one back.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="iOS will ask you to confirm. Deleted items stay in Recently Deleted for 30 days." xml:space="preserve">
+        <source>iOS will ask you to confirm. Deleted items stay in Recently Deleted for 30 days.</source>
+        <target state="new">iOS will ask you to confirm. Deleted items stay in Recently Deleted for 30 days.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="large videos" xml:space="preserve">
+        <source>large videos</source>
+        <target state="new">large videos</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="month" xml:space="preserve">
+        <source>month</source>
+        <target state="new">month</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="months" xml:space="preserve">
+        <source>months</source>
+        <target state="new">months</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="on my iPhone with CleanOrbit" xml:space="preserve">
+        <source>on my iPhone with CleanOrbit</source>
+        <target state="new">on my iPhone with CleanOrbit</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="screenshots" xml:space="preserve">
+        <source>screenshots</source>
+        <target state="new">screenshots</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="similar photos" xml:space="preserve">
+        <source>similar photos</source>
+        <target state="new">similar photos</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="week" xml:space="preserve">
+        <source>week</source>
+        <target state="new">week</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="weeks" xml:space="preserve">
+        <source>weeks</source>
+        <target state="new">weeks</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="year" xml:space="preserve">
+        <source>year</source>
+        <target state="new">year</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="years" xml:space="preserve">
+        <source>years</source>
+        <target state="new">years</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="· %lld🔥" xml:space="preserve">
+        <source>· %lld🔥</source>
+        <target state="new">· %lld🔥</target>
+        <note/>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>
