@@ -1,182 +1,204 @@
 import SwiftUI
 
+/// The main screen: one number, one button, one calm list.
 struct HomeView: View {
     @EnvironmentObject var model: AppModel
     @EnvironmentObject var bin: SafeBin
     @EnvironmentObject var purchases: Purchases
     @Binding var tab: Int
     @State private var storage = DeviceStorage.capacity()
-
-    private let order: [CleanCategory] = [.duplicates, .similar, .forwards, .screenshots, .blurry, .largeVideos, .livePhotos, .bursts, .screenRecordings]
+    @State private var showSmartClean = false
 
     var body: some View {
         NavigationStack {
             ZStack {
                 SpaceBackground()
                 ScrollView {
-                    VStack(spacing: 16) {
-                        header
-                        if model.scanning { scanCard } else if let r = model.report { summaryCard(r) }
-                        if let r = model.report, !model.scanning {
-                            LazyVGrid(columns: [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)], spacing: 12) {
-                                ForEach(order) { c in
-                                    NavigationLink(value: c) { CategoryTile(result: r.result(c)) }
-                                        .buttonStyle(.plain)
-                                        .accessibilityIdentifier("category.\(c.rawValue)")
-                                }
-                            }
-                        }
-                        toolsCard
+                    VStack(spacing: 28) {
+                        hero
+                        if let r = model.report, !model.scanning { categoryList(r) }
                     }
-                    .padding(16)
+                    .padding(.horizontal, 20)
+                    .padding(.top, 8)
+                    .padding(.bottom, 30)
                 }
                 .refreshable { await model.scan() }
             }
-            .navigationTitle("CleanOrbit")
-            .navigationDestination(for: CleanCategory.self) { CategoryDetailView(category: $0) }
+            .navigationTitle("")
             .toolbar {
+                ToolbarItem(placement: .topBarLeading) {
+                    Text("CleanOrbit").font(.title2.bold())
+                }
                 ToolbarItem(placement: .topBarTrailing) {
                     if !purchases.isPro {
-                        Button { model.showPaywall = true } label: {
-                            Label("Pro", systemImage: "crown.fill").labelStyle(.titleAndIcon)
-                        }
-                        .tint(Theme.sun)
+                        Button { model.showPaywall = true } label: { Image(systemName: "crown.fill") }
+                            .tint(Theme.sun)
+                            .accessibilityLabel("CleanOrbit Pro")
                     }
                 }
             }
+            .navigationDestination(for: CleanCategory.self) { CategoryDetailView(category: $0) }
+            .sheet(isPresented: $showSmartClean) { SmartCleanView() }
             .onAppear { storage = DeviceStorage.capacity() }
         }
     }
 
-    private var header: some View {
-        Card {
-            HStack(spacing: 18) {
+    // MARK: Hero
+
+    private var hero: some View {
+        VStack(spacing: 22) {
+            ZStack {
                 let used = storage.total > 0 ? Double(storage.total - storage.free) / Double(storage.total) : 0
                 let reclaim = storage.total > 0 ? Double(model.report?.reclaimableBytes ?? 0) / Double(storage.total) : 0
-                ZStack {
-                    StorageRing(usedFraction: used, reclaimFraction: min(used, reclaim))
-                    VStack(spacing: 0) {
-                        Text("\(Int((used * 100).rounded()))%").font(.title2.bold()).monospacedDigit()
-                        Text("used").font(.caption).foregroundStyle(.secondary)
-                    }
-                }
-                .frame(width: 110, height: 110)
-                VStack(alignment: .leading, spacing: 6) {
-                    Text("iPhone storage").font(.headline)
-                    Text("\(ByteFormat.string(storage.free)) free of \(ByteFormat.string(storage.total))")
-                        .font(.subheadline).foregroundStyle(.secondary)
-                    if let r = model.report {
-                        Label("\(ByteFormat.string(r.libraryBytes)) in Photos", systemImage: "photo.on.rectangle")
-                            .font(.footnote).foregroundStyle(.secondary)
-                    }
-                    if SharedStore.totalFreedBytes > 0 {
-                        Label("\(ByteFormat.string(SharedStore.totalFreedBytes)) freed so far", systemImage: "checkmark.seal.fill")
-                            .font(.footnote).foregroundStyle(Theme.teal)
+                StorageRing(usedFraction: used, reclaimFraction: min(used, reclaim), lineWidth: 18)
+                    .frame(width: 236, height: 236)
+                VStack(spacing: 4) {
+                    if model.scanning {
+                        Text("\(Int(model.scanProgress * 100))%")
+                            .font(.system(size: 46, weight: .bold, design: .rounded)).monospacedDigit()
+                        Text(model.scanStage).font(.footnote).foregroundStyle(.secondary)
+                            .multilineTextAlignment(.center).frame(maxWidth: 160)
+                    } else if let r = model.report {
+                        Text("Free up").font(.subheadline).foregroundStyle(.secondary)
+                        Text(ByteFormat.short(r.reclaimableBytes))
+                            .font(.system(size: 46, weight: .bold, design: .rounded))
+                            .foregroundStyle(Theme.orbit)
+                            .accessibilityIdentifier("home.reclaimable")
+                    } else {
+                        Text(ByteFormat.short(storage.free)).font(.system(size: 40, weight: .bold, design: .rounded))
+                        Text("free").font(.subheadline).foregroundStyle(.secondary)
                     }
                 }
             }
-        }
-    }
+            .padding(.top, 10)
 
-    private var scanCard: some View {
-        Card {
-            VStack(alignment: .leading, spacing: 12) {
-                Text(model.scanStage).font(.headline)
-                ProgressView(value: model.scanProgress).tint(Theme.teal)
+            Text("\(ByteFormat.short(storage.free)) free of \(ByteFormat.short(storage.total))")
+                .font(.subheadline).foregroundStyle(.secondary)
+
+            if model.scanning {
                 Text("Checking on your iPhone. Nothing is uploaded.").font(.footnote).foregroundStyle(.secondary)
+            } else if let r = model.report, r.reclaimableBytes > 0 {
+                PrimaryButton(title: String(localized: "Smart Clean"), symbol: "sparkles") { showSmartClean = true }
+                    .accessibilityIdentifier("home.smartClean")
+            } else if model.report != nil {
+                Label("Your library is tidy", systemImage: "checkmark.seal.fill").foregroundStyle(Theme.teal)
+            } else {
+                PrimaryButton(title: String(localized: "Scan my photos"), symbol: "sparkles") { Task { await model.scan() } }
+            }
+
+            if SharedStore.totalFreedBytes > 0 && !model.scanning {
+                Label("\(ByteFormat.short(SharedStore.totalFreedBytes)) freed so far", systemImage: "checkmark.seal.fill")
+                    .font(.footnote.weight(.medium)).foregroundStyle(Theme.teal)
             }
         }
-        .accessibilityIdentifier("scan.progress")
+        .frame(maxWidth: .infinity)
     }
 
-    private func summaryCard(_ r: ScanReport) -> some View {
-        Card {
-            VStack(alignment: .leading, spacing: 10) {
-                Text("You can free up").font(.subheadline).foregroundStyle(.secondary)
-                Text(ByteFormat.string(r.reclaimableBytes))
-                    .font(.system(size: 44, weight: .bold, design: .rounded))
-                    .foregroundStyle(Theme.orbit)
-                    .accessibilityIdentifier("home.reclaimable")
-                Text("\(r.photoCount) photos · \(r.videoCount) videos checked")
-                    .font(.footnote).foregroundStyle(.secondary)
-                if r.skippedCloudOnly > 0 {
-                    Text("\(r.skippedCloudOnly) photos are only in iCloud and were skipped.")
-                        .font(.footnote).foregroundStyle(.secondary)
-                }
-                HStack {
-                    Button { Task { await model.scan() } } label: { Label("Scan again", systemImage: "arrow.clockwise") }
-                    Spacer()
-                    if bin.count > 0 {
-                        Button { tab = 2 } label: { Label("\(bin.count) in Safe Bin", systemImage: "trash") }
+    // MARK: List
+
+    private func categoryList(_ r: ScanReport) -> some View {
+        let rows = CleanCategory.allCases.map { r.result($0) }.filter { $0.count > 0 }.sorted { $0.bytes > $1.bytes }
+        return VStack(alignment: .leading, spacing: 10) {
+            if !rows.isEmpty {
+                Text("Look closer").font(.headline).padding(.leading, 4)
+                VStack(spacing: 0) {
+                    ForEach(Array(rows.enumerated()), id: \.element.id) { pair in
+                        NavigationLink(value: pair.element.category) { CategoryRow(result: pair.element) }
+                            .buttonStyle(.plain)
+                            .accessibilityIdentifier("category.\(pair.element.category.rawValue)")
+                        if pair.offset < rows.count - 1 { Divider().padding(.leading, 62) }
                     }
                 }
-                .font(.subheadline.weight(.semibold))
+                .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 22, style: .continuous))
+            }
+            if bin.count > 0 {
+                Button { tab = 2 } label: {
+                    Label("\(bin.count) items waiting in the Safe Bin", systemImage: "trash")
+                        .font(.subheadline.weight(.semibold))
+                }
+                .padding(.leading, 4).padding(.top, 6)
             }
         }
-    }
-
-    private var toolsCard: some View {
-        VStack(spacing: 12) {
-            NavigationLink { ICloudSaverView() } label: {
-                ToolRow(symbol: "icloud", title: String(localized: "iCloud Bill Saver"),
-                        detail: String(localized: "See if you can move to a smaller iCloud plan"))
-            }
-            NavigationLink { ProtectPeopleView() } label: {
-                ToolRow(symbol: "person.crop.circle.badge.checkmark", title: String(localized: "Protect People"),
-                        detail: String(localized: "Never suggest photos of the people you love"))
-            }
-            NavigationLink { AppSpaceGuideView() } label: {
-                ToolRow(symbol: "square.grid.3x3", title: String(localized: "App Space Guide"),
-                        detail: String(localized: "Find which apps use the most space"))
-            }
-        }
-        .buttonStyle(.plain)
     }
 }
 
-struct CategoryTile: View {
+struct CategoryRow: View {
     let result: CategoryResult
     var body: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            HStack {
-                Image(systemName: result.category.symbol)
-                    .font(.title3)
-                    .frame(width: 38, height: 38)
-                    .background(Theme.color(for: result.category).opacity(0.25), in: RoundedRectangle(cornerRadius: 10))
-                    .foregroundStyle(Theme.color(for: result.category))
-                Spacer()
-                Image(systemName: "chevron.right").font(.caption).foregroundStyle(.secondary)
+        HStack(spacing: 14) {
+            Image(systemName: result.category.symbol)
+                .font(.body.weight(.semibold))
+                .frame(width: 34, height: 34)
+                .background(Theme.color(for: result.category).opacity(0.22), in: RoundedRectangle(cornerRadius: 10))
+                .foregroundStyle(Theme.color(for: result.category))
+            VStack(alignment: .leading, spacing: 2) {
+                Text(result.category.title).font(.body.weight(.medium))
+                Text("\(result.count) items").font(.caption).foregroundStyle(.secondary)
             }
-            Text(result.category.title).font(.subheadline.weight(.semibold)).lineLimit(1).minimumScaleFactor(0.8)
-            HStack(alignment: .firstTextBaseline) {
-                Text("\(result.count)").font(.title3.bold()).monospacedDigit()
-                Spacer()
-                Text(ByteFormat.short(result.bytes)).font(.footnote.weight(.medium)).foregroundStyle(.secondary)
-            }
+            Spacer()
+            Text(ByteFormat.short(result.bytes)).font(.subheadline.weight(.semibold)).monospacedDigit()
+            Image(systemName: "chevron.right").font(.caption.weight(.semibold)).foregroundStyle(.tertiary)
         }
-        .padding(14)
-        .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous).stroke(.white.opacity(0.08)))
+        .padding(.horizontal, 14)
+        .padding(.vertical, 12)
+        .contentShape(Rectangle())
     }
 }
 
-struct ToolRow: View {
-    let symbol: String
-    let title: String
-    let detail: String
+/// One-tap clean: safe quick wins are pre-ticked; everything goes to the Safe Bin first.
+struct SmartCleanView: View {
+    @EnvironmentObject var model: AppModel
+    @Environment(\.dismiss) private var dismiss
+    @State private var chosen: Set<CleanCategory> = [.duplicates, .similar, .forwards, .blurry, .bursts]
+
+    private let offered: [CleanCategory] = [.duplicates, .similar, .bursts, .forwards, .blurry, .screenshots, .screenRecordings]
+
+    private var rows: [CategoryResult] {
+        guard let r = model.report else { return [] }
+        return offered.map { r.result($0) }.filter { $0.count > 0 }
+    }
+
+    private var ids: [String] { Array(Set(rows.filter { chosen.contains($0.category) }.flatMap(\.suggested))) }
+
     var body: some View {
-        HStack(spacing: 14) {
-            Image(systemName: symbol).font(.title3).frame(width: 40, height: 40)
-                .background(Theme.teal.opacity(0.18), in: RoundedRectangle(cornerRadius: 12))
-                .foregroundStyle(Theme.teal)
-            VStack(alignment: .leading, spacing: 2) {
-                Text(title).font(.subheadline.weight(.semibold))
-                Text(detail).font(.footnote).foregroundStyle(.secondary)
+        NavigationStack {
+            ZStack(alignment: .bottom) {
+                SpaceBackground()
+                List {
+                    Section {
+                        ForEach(rows) { res in
+                            Button {
+                                if chosen.contains(res.category) { chosen.remove(res.category) } else { chosen.insert(res.category) }
+                                Haptics.tap()
+                            } label: {
+                                HStack {
+                                    CategoryRow(result: res).padding(.horizontal, -14)
+                                    Image(systemName: chosen.contains(res.category) ? "checkmark.circle.fill" : "circle")
+                                        .font(.title3).foregroundStyle(chosen.contains(res.category) ? Theme.teal : .secondary)
+                                }
+                            }
+                            .buttonStyle(.plain)
+                        }
+                    } footer: {
+                        Text("Best shots and favourites are always kept. Nothing is deleted until you empty the Safe Bin.")
+                    }
+                    Color.clear.frame(height: 90).listRowBackground(Color.clear)
+                }
+                .scrollContentBackground(.hidden)
+
+                PrimaryButton(title: String(localized: "Move \(ids.count) to Safe Bin · \(ByteFormat.short(model.bytes(of: ids)))"),
+                              symbol: "trash") {
+                    model.addToBin(ids)
+                    dismiss()
+                }
+                .disabled(ids.isEmpty)
+                .opacity(ids.isEmpty ? 0.5 : 1)
+                .padding(20)
             }
-            Spacer()
-            Image(systemName: "chevron.right").font(.caption).foregroundStyle(.secondary)
+            .navigationTitle("Smart Clean")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar { ToolbarItem(placement: .topBarTrailing) { Button("Close") { dismiss() } } }
         }
-        .padding(14)
-        .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+        .presentationDetents([.large])
     }
 }

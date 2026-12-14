@@ -153,13 +153,31 @@ jobs:
             -exportOptionsPlist "$RUNNER_TEMP/ExportOptions.plist" -exportPath "$RUNNER_TEMP/export" \
             -allowProvisioningUpdates \
             -authenticationKeyPath ~/.appstoreconnect/private_keys/AuthKey_${ASC_KEY_ID}.p8 \
-            -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID"
+            -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID" 2>&1 | tee -a archive.log
 
       - name: Revoke this run's throwaway development certificate
         if: always() && env.ASC_KEY_ID != '' && (github.event_name == 'workflow_dispatch' && inputs.upload)
         env:
           ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
         run: '[ -f "$RUNNER_TEMP/certs.json" ] && python3 tools/asc_certs.py revoke-new "$RUNNER_TEMP/certs.json" || true'
+
+      - name: Publish a short log to the ci-logs branch (readable with git)
+        if: always()
+        run: |
+          rm -rf /tmp/log && mkdir /tmp/log
+          {
+            echo "run ${{ github.run_number }} commit ${GITHUB_SHA::7} event ${{ github.event_name }} status ${{ job.status }}"
+            xcodebuild -version 2>/dev/null | head -1
+            echo "== build errors =="; grep -E "error:" build.log 2>/dev/null | sort -u | head -80
+            echo "== unit tests =="; grep -E "Test Case.*(passed|failed)|error:|TEST (SUCCEEDED|FAILED)" unit.log 2>/dev/null | tail -80
+            echo "== ui tests =="; grep -E "Test Case|error:|TEST (SUCCEEDED|FAILED)" test.log 2>/dev/null | tail -40
+            echo "== archive =="; grep -E "error:|ARCHIVE (SUCCEEDED|FAILED)" archive.log 2>/dev/null | tail -40
+          } > /tmp/log/latest.txt
+          cd /tmp/log
+          git init -q -b ci-logs
+          git config user.name "github-actions"; git config user.email "github-actions@users.noreply.github.com"
+          git add -A && git commit -qm "CI log ${{ github.run_number }}"
+          git push -fq "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" ci-logs
 
       - uses: actions/upload-artifact@v4
         if: always()
