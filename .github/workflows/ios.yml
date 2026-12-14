@@ -2,7 +2,7 @@ name: iOS build
 
 on:
   push:
-    branches: [main]
+    branches: [main, testflight]
     paths-ignore: ["docs/**", "tools/**", "website/**", "**.md", ".github/workflows/asc-tools.yml", ".github/workflows/website.yml"]
   workflow_dispatch:
     inputs:
@@ -101,7 +101,7 @@ jobs:
           git push -fq "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" screenshots
 
       - name: Install App Store Connect key
-        if: env.ASC_KEY_ID != '' && (github.event_name == 'workflow_dispatch' && inputs.upload)
+        if: env.ASC_KEY_ID != '' && ((github.event_name == 'workflow_dispatch' && inputs.upload) || github.ref == 'refs/heads/testflight')
         env:
           ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
         run: |
@@ -109,7 +109,7 @@ jobs:
           echo "$ASC_KEY_P8" > ~/.appstoreconnect/private_keys/AuthKey_${ASC_KEY_ID}.p8
 
       - name: Remember existing certificates
-        if: env.ASC_KEY_ID != '' && (github.event_name == 'workflow_dispatch' && inputs.upload)
+        if: env.ASC_KEY_ID != '' && ((github.event_name == 'workflow_dispatch' && inputs.upload) || github.ref == 'refs/heads/testflight')
         env:
           ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
         run: |
@@ -117,7 +117,7 @@ jobs:
           python3 tools/asc_certs.py snapshot "$RUNNER_TEMP/certs.json"
 
       - name: Archive (cloud-managed signing)
-        if: env.ASC_KEY_ID != '' && (github.event_name == 'workflow_dispatch' && inputs.upload)
+        if: env.ASC_KEY_ID != '' && ((github.event_name == 'workflow_dispatch' && inputs.upload) || github.ref == 'refs/heads/testflight')
         run: |
           set -o pipefail
           xcodebuild -project CleanOrbit.xcodeproj -scheme CleanOrbit \
@@ -129,14 +129,14 @@ jobs:
             CURRENT_PROJECT_VERSION=${{ github.run_number }} 2>&1 | tee archive.log | grep -E "error:|ARCHIVE (SUCCEEDED|FAILED)"
 
       - name: Show signed entitlements
-        if: env.ASC_KEY_ID != '' && (github.event_name == 'workflow_dispatch' && inputs.upload)
+        if: env.ASC_KEY_ID != '' && ((github.event_name == 'workflow_dispatch' && inputs.upload) || github.ref == 'refs/heads/testflight')
         run: |
           APP="$RUNNER_TEMP/CleanOrbit.xcarchive/Products/Applications/CleanOrbit.app"
           echo "== App =="; codesign -d --entitlements :- "$APP" 2>/dev/null | plutil -p - || true
           echo "== Widget =="; codesign -d --entitlements :- "$APP/PlugIns/CleanOrbitWidget.appex" 2>/dev/null | plutil -p - || true
 
       - name: Upload to TestFlight
-        if: env.ASC_KEY_ID != '' && (github.event_name == 'workflow_dispatch' && inputs.upload)
+        if: env.ASC_KEY_ID != '' && ((github.event_name == 'workflow_dispatch' && inputs.upload) || github.ref == 'refs/heads/testflight')
         run: |
           cat > "$RUNNER_TEMP/ExportOptions.plist" <<PLIST
           <?xml version="1.0" encoding="UTF-8"?>
@@ -156,7 +156,7 @@ jobs:
             -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID" 2>&1 | tee -a archive.log
 
       - name: Revoke this run's throwaway development certificate
-        if: always() && env.ASC_KEY_ID != '' && (github.event_name == 'workflow_dispatch' && inputs.upload)
+        if: always() && env.ASC_KEY_ID != '' && ((github.event_name == 'workflow_dispatch' && inputs.upload) || github.ref == 'refs/heads/testflight')
         env:
           ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
         run: '[ -f "$RUNNER_TEMP/certs.json" ] && python3 tools/asc_certs.py revoke-new "$RUNNER_TEMP/certs.json" || true'

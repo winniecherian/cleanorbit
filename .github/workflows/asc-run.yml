@@ -1,0 +1,26 @@
+name: App Store Connect run (push to branch asc-run)
+on:
+  push:
+    branches: [asc-run]
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q pyjwt cryptography requests
+      - name: Run tools/asc_run.sh
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+        run: |
+          set -o pipefail
+          { echo "run ${{ github.run_number }} ${GITHUB_SHA::7}"; bash tools/asc_run.sh 2>&1; echo "exit $?"; } | tee asc.log
+      - name: Publish log to asc-logs branch
+        if: always()
+        run: |
+          mkdir -p /tmp/l && cp asc.log /tmp/l/latest.txt 2>/dev/null || echo "no log" > /tmp/l/latest.txt
+          cd /tmp/l && git init -q -b asc-logs && git config user.name ci && git config user.email ci@users.noreply.github.com
+          git add -A && git commit -qm log && git push -fq "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" asc-logs
