@@ -37,7 +37,17 @@ Bands: A (US/UK/Gulf/JP…) $1.99 / $9.99 / $14.99 · B (mid-income) $0.99 / $4.
 - App record "CleanOrbit: Storage Cleaner", App Store app ID 6847094707, SKU cleanorbit-ios-1. Age rating 4+, price Free, 148 territories (EU excluded).
 - Products created with prices + 7-day yearly trial; they show MISSING_METADATA until review screenshots are added at submission.
 - First TestFlight build uploaded (build number = workflow run number, 11).
-- Still to do: website (privacy/support), App Store listing text + screenshots, translations, product review screenshots, submit.
+- 14 Dec: added expired screenshots, best-shot face quality, forwarded videos/stickers, age filters, live found counter, daily swipe goal + streak, Siri categories, rating prompt (after >1 GB freed), iCloud savings, new-iPhone checklist, 7 translations.
+- Still to do: website (privacy/support), App Store listing text + screenshots, product review screenshots, submit.
+
+## Translations
+Languages: Spanish, Portuguese (Brazil), Hindi, Tamil, Malayalam, Indonesian, Arabic.
+1. Push to branch `strings-run` → CI exports strings to branch `strings-export` (`en.xliff`).
+2. Save the key list to `tools/i18n/keys.json` (see how it was made in git history), add any new rows to `tools/i18n/part*.tsv` (key + 7 languages, tab-separated, placeholders in the same order).
+3. `python3 tools/i18n/build_catalogs.py` writes `Shared/Localizable.xcstrings`, `CleanOrbit/InfoPlist.xcstrings` and `CleanOrbit/AppShortcuts.xcstrings`; it fails on missing keys or placeholder mismatches.
+
+## Deliberately not built (App Review / bad-review risk)
+Private vault, contacts merge, calendar cleanup, referral offer, iPad layout, trip picker, background auto-delete, email cleanup, any "app cleaner"/"boost"/"junk" claims.
 
 ## IDs
 Bundle `com.neuralorbitx.cleanorbit` (+ `.widget`), App Group `group.com.neuralorbitx.cleanorbit`, Team D62ZJ949AT.
