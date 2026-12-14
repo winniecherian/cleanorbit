@@ -36,7 +36,7 @@ Bands: A (US/UK/Gulf/JP…) $1.99 / $9.99 / $14.99 · B (mid-income) $0.99 / $4.
 ## Status (14 Dec 2026)
 - App record "CleanOrbit: Storage Cleaner", App Store app ID 6847094707, SKU cleanorbit-ios-1. Age rating 4+, price Free, 148 territories (EU excluded).
 - Products created with prices + 7-day yearly trial; they show MISSING_METADATA until review screenshots are added at submission.
-- First TestFlight build uploaded (build number = workflow run number, 11).
+- TestFlight builds: 11 (first), 18 (v1 complete + 7 translations). Build number = workflow run number.
 - 14 Dec: added expired screenshots, best-shot face quality, forwarded videos/stickers, age filters, live found counter, daily swipe goal + streak, Siri categories, rating prompt (after >1 GB freed), iCloud savings, new-iPhone checklist, 7 translations.
 - Still to do: website (privacy/support), App Store listing text + screenshots, product review screenshots, submit.
 
