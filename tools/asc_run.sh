@@ -1,2 +1,2 @@
 set -e
-python3 tools/asc_whoami.py
+python3 tools/asc_testflight.py
