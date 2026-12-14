@@ -1,0 +1,8 @@
+.DS_Store
+xcuserdata/
+DerivedData/
+build/
+*.xcresult
+Config/Secrets.xcconfig
+__pycache__/
+*.p8

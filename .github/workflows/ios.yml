@@ -1,0 +1,169 @@
+name: iOS build
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["docs/**", "tools/**", "website/**", "**.md", ".github/workflows/asc-tools.yml", ".github/workflows/website.yml"]
+  workflow_dispatch:
+    inputs:
+      upload:
+        description: "Archive and upload to TestFlight"
+        type: boolean
+        default: true
+      screenshots:
+        description: "Run UI tests and publish screenshots"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    # Set the repository variable MAC_RUNNER to use a different macOS runner label.
+    runs-on: ${{ vars.MAC_RUNNER || 'macos-latest' }}
+    timeout-minutes: 45
+    env:
+      ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+      ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Select newest Xcode
+        run: |
+          ls -d /Applications/Xcode*.app
+          XC=$(ls -d /Applications/Xcode_*.app | grep -v -i -E "beta|_rc" | sort -V | tail -1)
+          echo "Using $XC"
+          sudo xcode-select -s "$XC/Contents/Developer"
+          xcodebuild -version
+
+      - name: Compile check (simulator, no signing)
+        run: |
+          set -o pipefail
+          xcodebuild -project CleanOrbit.xcodeproj -scheme CleanOrbit \
+            -configuration Debug -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' \
+            CODE_SIGNING_ALLOWED=NO build 2>&1 | tee build.log | grep -E "error:|warning: .*deprecated|BUILD (SUCCEEDED|FAILED)" || true
+          grep -q "BUILD SUCCEEDED" build.log
+
+      - name: Show errors
+        if: failure()
+        run: grep -E "error:" build.log | sort -u | head -60 || true
+
+      - name: Unit tests
+        run: |
+          set -o pipefail
+          DEVICE=$( { xcrun simctl list devices available | grep -E "iPhone [0-9]+ Pro Max" || xcrun simctl list devices available | grep -E "iPhone" || true; } | sed -E 's/^ *([^(]+) \(.*/\1/' | xargs -L1 | sort -V | tail -1)
+          echo "Simulator: $DEVICE"
+          xcodebuild -project CleanOrbit.xcodeproj -scheme CleanOrbit -configuration Debug \
+            -destination "platform=iOS Simulator,name=$DEVICE" -only-testing:CleanOrbitTests \
+            CODE_SIGNING_ALLOWED=NO test 2>&1 | tee unit.log | grep --line-buffered -E "Test Case.*(passed|failed)|error:|TEST (SUCCEEDED|FAILED)" || true
+          grep -q "TEST SUCCEEDED" unit.log
+
+      - name: UI tests on iPhone simulator (screenshots)
+        id: uitests
+        if: github.event_name == 'workflow_dispatch' && inputs.screenshots
+        run: |
+          set -o pipefail
+          DEVICE=$( { xcrun simctl list devices available | grep -E "iPhone [0-9]+ Pro Max" || xcrun simctl list devices available | grep -E "iPhone" || true; } | sed -E 's/^ *([^(]+) \(.*/\1/' | xargs -L1 | sort -V | tail -1)
+          echo "Simulator: $DEVICE"
+          xcrun simctl boot "$DEVICE" || true
+          xcrun simctl status_bar "$DEVICE" override --time "9:41" --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3 || true
+          xcodebuild -project CleanOrbit.xcodeproj -scheme CleanOrbit -configuration Debug \
+            -destination "platform=iOS Simulator,name=$DEVICE" \
+            -resultBundlePath "$RUNNER_TEMP/tests.xcresult" -only-testing:CleanOrbitUITests \
+            -test-timeouts-enabled YES -default-test-execution-time-allowance 180 -maximum-test-execution-time-allowance 420 \
+            CODE_SIGNING_ALLOWED=NO test 2>&1 | tee test.log | grep --line-buffered -E "Test Case|error:|failed|passed|TEST (SUCCEEDED|FAILED)" || true
+          grep -q "TEST SUCCEEDED" test.log
+
+      - name: Export screenshots and test summary
+        if: always() && steps.uitests.outcome != 'skipped' && steps.uitests.outcome != ''
+        run: |
+          mkdir -p shots
+          xcrun xcresulttool export attachments --path "$RUNNER_TEMP/tests.xcresult" --output-path shots || true
+          ls shots | head -30
+          xcrun xcresulttool get test-results summary --path "$RUNNER_TEMP/tests.xcresult" > shots/summary.json || true
+          grep -E "Test Case|error:" test.log > shots/test-results.txt || true
+          # Publish ONLY the exported screenshots, from a clean temp repo
+          # (never the workspace, which holds Secrets.xcconfig).
+          rm -rf /tmp/pub && mkdir /tmp/pub && cp -r shots/. /tmp/pub/
+          cd /tmp/pub
+          # Screen recordings can exceed GitHub's 100 MB limit; keep only screenshots and text.
+          find . -type f \( -name "*.mp4" -o -name "*.mov" -o -size +40M \) -delete
+          git init -q -b screenshots
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add -A && git commit -qm "Screenshots for ${GITHUB_SHA::7}"
+          git push -fq "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" screenshots
+
+      - name: Install App Store Connect key
+        if: env.ASC_KEY_ID != '' && (github.event_name == 'workflow_dispatch' && inputs.upload)
+        env:
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+        run: |
+          mkdir -p ~/.appstoreconnect/private_keys
+          echo "$ASC_KEY_P8" > ~/.appstoreconnect/private_keys/AuthKey_${ASC_KEY_ID}.p8
+
+      - name: Remember existing certificates
+        if: env.ASC_KEY_ID != '' && (github.event_name == 'workflow_dispatch' && inputs.upload)
+        env:
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+        run: |
+          python3 -m pip install -q --break-system-packages pyjwt cryptography requests || python3 -m pip install -q --user pyjwt cryptography requests
+          python3 tools/asc_certs.py snapshot "$RUNNER_TEMP/certs.json"
+
+      - name: Archive (cloud-managed signing)
+        if: env.ASC_KEY_ID != '' && (github.event_name == 'workflow_dispatch' && inputs.upload)
+        run: |
+          set -o pipefail
+          xcodebuild -project CleanOrbit.xcodeproj -scheme CleanOrbit \
+            -configuration Release -destination 'generic/platform=iOS' \
+            -archivePath "$RUNNER_TEMP/CleanOrbit.xcarchive" archive \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath ~/.appstoreconnect/private_keys/AuthKey_${ASC_KEY_ID}.p8 \
+            -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID" \
+            CURRENT_PROJECT_VERSION=${{ github.run_number }} 2>&1 | tee archive.log | grep -E "error:|ARCHIVE (SUCCEEDED|FAILED)"
+
+      - name: Show signed entitlements
+        if: env.ASC_KEY_ID != '' && (github.event_name == 'workflow_dispatch' && inputs.upload)
+        run: |
+          APP="$RUNNER_TEMP/CleanOrbit.xcarchive/Products/Applications/CleanOrbit.app"
+          echo "== App =="; codesign -d --entitlements :- "$APP" 2>/dev/null | plutil -p - || true
+          echo "== Widget =="; codesign -d --entitlements :- "$APP/PlugIns/CleanOrbitWidget.appex" 2>/dev/null | plutil -p - || true
+
+      - name: Upload to TestFlight
+        if: env.ASC_KEY_ID != '' && (github.event_name == 'workflow_dispatch' && inputs.upload)
+        run: |
+          cat > "$RUNNER_TEMP/ExportOptions.plist" <<PLIST
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0"><dict>
+            <key>method</key><string>app-store-connect</string>
+            <key>destination</key><string>upload</string>
+            <key>teamID</key><string>D62ZJ949AT</string>
+            <key>signingStyle</key><string>automatic</string>
+            <key>manageAppVersionAndBuildNumber</key><false/>
+          </dict></plist>
+          PLIST
+          xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/CleanOrbit.xcarchive" \
+            -exportOptionsPlist "$RUNNER_TEMP/ExportOptions.plist" -exportPath "$RUNNER_TEMP/export" \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath ~/.appstoreconnect/private_keys/AuthKey_${ASC_KEY_ID}.p8 \
+            -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID"
+
+      - name: Revoke this run's throwaway development certificate
+        if: always() && env.ASC_KEY_ID != '' && (github.event_name == 'workflow_dispatch' && inputs.upload)
+        env:
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+        run: '[ -f "$RUNNER_TEMP/certs.json" ] && python3 tools/asc_certs.py revoke-new "$RUNNER_TEMP/certs.json" || true'
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: logs
+          path: "*.log"
+          if-no-files-found: ignore
