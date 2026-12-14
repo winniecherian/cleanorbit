@@ -16,7 +16,7 @@ PRODUCTS = {
     "cleanorbit.pro.lifetime": {"kind": "iap", "name": "Pro Lifetime",
                                 "usd": {"A": 14.99, "B": 7.99, "C": 4.99}, "inr": 399},
 }
-DESC = "Unlimited cleaning, video compression and Protect People. No ads."
+DESC = "Unlimited cleaning, compression and Protect People"  # max 55 chars
 EU = {"AUT", "BEL", "BGR", "HRV", "CYP", "CZE", "DNK", "EST", "FIN", "FRA", "DEU", "GRC", "HUN", "IRL",
       "ITA", "LVA", "LTU", "LUX", "MLT", "NLD", "POL", "PRT", "ROU", "SVK", "SVN", "ESP", "SWE"}
 BAND_A = {"USA", "CAN", "GBR", "CHE", "LIE", "NOR", "ISL", "AUS", "NZL", "JPN", "SGP", "HKG", "ARE", "SAU",
@@ -69,6 +69,12 @@ def ensure_sub(gid, pid, spec):
     subs = get_all(f"/v1/subscriptionGroups/{gid}/subscriptions")
     s = next((s for s in subs if s["attributes"]["productId"] == pid), None)
     if s:
+        locs = get_all(f"/v1/subscriptions/{s['id']}/subscriptionLocalizations")
+        if not locs:
+            post("/v1/subscriptionLocalizations", {"data": {"type": "subscriptionLocalizations",
+                 "attributes": {"name": spec["name"], "locale": "en-US", "description": DESC},
+                 "relationships": {"subscription": rel("subscriptions", s["id"])}}}, pid + " localization")
+            print("added localization", pid)
         return s, False
     s = post("/v1/subscriptions", {"data": {"type": "subscriptions", "attributes": {
         "name": spec["name"], "productId": pid, "subscriptionPeriod": spec["period"], "familySharable": True, "groupLevel": 1,
@@ -185,6 +191,8 @@ def main(mode):
         for pid, spec in PRODUCTS.items():
             if spec["kind"] == "sub":
                 s, new = ensure_sub(g["id"], pid, spec)
+                if not new:
+                    continue
                 sub_availability(s, terrs)
                 sub_prices(s, spec, terrs)
                 if spec.get("trial"):
