@@ -126,7 +126,7 @@ jobs:
             -allowProvisioningUpdates \
             -authenticationKeyPath ~/.appstoreconnect/private_keys/AuthKey_${ASC_KEY_ID}.p8 \
             -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID" \
-            CURRENT_PROJECT_VERSION=${{ github.run_number }} 2>&1 | tee archive.log | grep -E "error:|ARCHIVE (SUCCEEDED|FAILED)"
+            CURRENT_PROJECT_VERSION=${{ github.run_number }} -verbose 2>&1 | tee archive.log | grep -E "error:|ARCHIVE (SUCCEEDED|FAILED)"
 
       - name: Show signed entitlements
         if: env.ASC_KEY_ID != '' && ((github.event_name == 'workflow_dispatch' && inputs.upload) || github.ref == 'refs/heads/testflight')
@@ -171,7 +171,9 @@ jobs:
             echo "== build errors =="; grep -E "error:" build.log 2>/dev/null | sort -u | head -80
             echo "== unit tests =="; grep -E "Test Case.*(passed|failed)|error:|TEST (SUCCEEDED|FAILED)" unit.log 2>/dev/null | tail -80
             echo "== ui tests =="; grep -E "Test Case|error:|TEST (SUCCEEDED|FAILED)" test.log 2>/dev/null | tail -40
-            echo "== archive =="; grep -E "error:|ARCHIVE (SUCCEEDED|FAILED)" archive.log 2>/dev/null | tail -40
+            echo "== archive =="; grep -E "error:|ARCHIVE (SUCCEEDED|FAILED)|EXPORT|Upload|upload" archive.log 2>/dev/null | tail -40
+            echo "== archive context =="; grep -n -i -E -B3 -A12 "authentication|401|403|agreement|forbidden" archive.log 2>/dev/null | head -120
+            echo "== keys =="; ls -la ~/.appstoreconnect/private_keys 2>/dev/null
           } > /tmp/log/latest.txt
           cd /tmp/log
           git init -q -b ci-logs
