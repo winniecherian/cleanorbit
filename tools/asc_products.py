@@ -146,6 +146,8 @@ def ensure_iap(aid, pid, spec, terrs):
              "attributes": {"name": spec["name"], "locale": "en-US", "description": "Pay once, keep Pro forever."},
              "relationships": {"inAppPurchaseV2": rel("inAppPurchases", i["id"])}}}, pid + " localization")
         print("created", pid, i["id"])
+    else:
+        return
     iid = i["id"]
     us = get_all(f"/v2/inAppPurchases/{iid}/pricePoints", {"filter[territory]": "USA", "limit": 200})
     base = nearest(us, spec["usd"]["A"])
