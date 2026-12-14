@@ -10,7 +10,7 @@ struct HomeView: View {
     @State private var showSmartClean = false
 
     var body: some View {
-        NavigationStack {
+        NavigationStack(path: $model.homePath) {
             ZStack {
                 SpaceBackground()
                 ScrollView {
@@ -52,10 +52,18 @@ struct HomeView: View {
                 let reclaim = storage.total > 0 ? Double(model.report?.reclaimableBytes ?? 0) / Double(storage.total) : 0
                 StorageRing(usedFraction: used, reclaimFraction: min(used, reclaim), lineWidth: 18)
                     .frame(width: 236, height: 236)
+                    .accessibilityElement()
+                    .accessibilityLabel(Text("Storage \(Int((used * 100).rounded())) percent used"))
                 VStack(spacing: 4) {
                     if model.scanning {
                         Text("\(Int(model.scanProgress * 100))%")
                             .font(.system(size: 46, weight: .bold, design: .rounded)).monospacedDigit()
+                        if model.scanFoundBytes > 0 {
+                            Text("Found \(ByteFormat.short(model.scanFoundBytes))")
+                                .font(.subheadline.weight(.semibold)).foregroundStyle(Theme.teal)
+                                .contentTransition(.numericText())
+                                .animation(.easeOut, value: model.scanFoundBytes)
+                        }
                         Text(model.scanStage).font(.footnote).foregroundStyle(.secondary)
                             .multilineTextAlignment(.center).frame(maxWidth: 160)
                     } else if let r = model.report {
@@ -74,6 +82,12 @@ struct HomeView: View {
 
             Text("\(ByteFormat.short(storage.free)) free of \(ByteFormat.short(storage.total))")
                 .font(.subheadline).foregroundStyle(.secondary)
+            if let r = model.report, !model.scanning {
+                Text(r.skippedCloudOnly > 0
+                     ? String(localized: "\(r.photoCount) photos · \(r.videoCount) videos · \(r.skippedCloudOnly) only in iCloud")
+                     : String(localized: "\(r.photoCount) photos · \(r.videoCount) videos · all on this iPhone"))
+                    .font(.caption).foregroundStyle(.secondary)
+            }
 
             if model.scanning {
                 Text("Checking on your iPhone. Nothing is uploaded.").font(.footnote).foregroundStyle(.secondary)
@@ -124,6 +138,7 @@ struct HomeView: View {
 
 struct CategoryRow: View {
     let result: CategoryResult
+    var title: String?
     var body: some View {
         HStack(spacing: 14) {
             Image(systemName: result.category.symbol)
@@ -132,7 +147,7 @@ struct CategoryRow: View {
                 .background(Theme.color(for: result.category).opacity(0.22), in: RoundedRectangle(cornerRadius: 10))
                 .foregroundStyle(Theme.color(for: result.category))
             VStack(alignment: .leading, spacing: 2) {
-                Text(result.category.title).font(.body.weight(.medium))
+                Text(title ?? result.category.title).font(.body.weight(.medium))
                 Text("\(result.count) items").font(.caption).foregroundStyle(.secondary)
             }
             Spacer()
@@ -149,13 +164,30 @@ struct CategoryRow: View {
 struct SmartCleanView: View {
     @EnvironmentObject var model: AppModel
     @Environment(\.dismiss) private var dismiss
-    @State private var chosen: Set<CleanCategory> = [.duplicates, .similar, .forwards, .blurry, .bursts]
+    @State private var chosen: Set<CleanCategory> = [.duplicates, .similar, .forwards, .blurry, .bursts, .expiredScreenshots]
 
-    private let offered: [CleanCategory] = [.duplicates, .similar, .bursts, .forwards, .blurry, .screenshots, .screenRecordings]
+    private let offered: [CleanCategory] = [.duplicates, .similar, .bursts, .expiredScreenshots, .forwards, .blurry, .screenshots, .screenRecordings]
 
+    /// Screenshots and screen recordings are offered only when older than 30 days.
     private var rows: [CategoryResult] {
         guard let r = model.report else { return [] }
-        return offered.map { r.result($0) }.filter { $0.count > 0 }
+        return offered.map { c -> CategoryResult in
+            var res = r.result(c)
+            if let days = c.ageFilterDays {
+                let cutoff = Date().addingTimeInterval(-Double(days) * 86_400)
+                res.itemIDs = res.itemIDs.filter { (r.items[$0]?.creationDate ?? Date()) < cutoff }
+                res.bytes = res.itemIDs.reduce(0) { $0 + (r.items[$1]?.totalBytes ?? 0) }
+            }
+            return res
+        }.filter { $0.count > 0 }
+    }
+
+    private func rowTitle(_ c: CleanCategory) -> String? {
+        switch c {
+        case .screenshots: return String(localized: "Screenshots older than 30 days")
+        case .screenRecordings: return String(localized: "Screen recordings older than 30 days")
+        default: return nil
+        }
     }
 
     private var ids: [String] { Array(Set(rows.filter { chosen.contains($0.category) }.flatMap(\.suggested))) }
@@ -172,7 +204,7 @@ struct SmartCleanView: View {
                                 Haptics.tap()
                             } label: {
                                 HStack {
-                                    CategoryRow(result: res).padding(.horizontal, -14)
+                                    CategoryRow(result: res, title: rowTitle(res.category)).padding(.horizontal, -14)
                                     Image(systemName: chosen.contains(res.category) ? "checkmark.circle.fill" : "circle")
                                         .font(.title3).foregroundStyle(chosen.contains(res.category) ? Theme.teal : .secondary)
                                 }

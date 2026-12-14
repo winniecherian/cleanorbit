@@ -29,6 +29,7 @@ enum DemoData {
         let flatSets: [(CleanCategory, [String])] = [
             (.blurry, make(96, bytes: 2_600_000)),
             (.screenshots, make(1_240, bytes: 700_000, screenshot: true)),
+            (.expiredScreenshots, make(86, bytes: 650_000, screenshot: true)),
             (.forwards, make(812, bytes: 180_000)),
             (.largeVideos, make(23, bytes: 410_000_000, video: true)),
             (.screenRecordings, make(14, bytes: 90_000_000, video: true)),

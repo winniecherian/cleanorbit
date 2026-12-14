@@ -11,8 +11,20 @@ struct CategoryDetailView: View {
     @State private var compressing: String?
     @State private var askQuality: String?
     @State private var converting = false
+    @State private var olderOnly = false
 
-    private var result: CategoryResult { model.report?.result(category) ?? CategoryResult(category: category, groups: [], itemIDs: [], bytes: 0) }
+    private var result: CategoryResult {
+        var r = model.report?.result(category) ?? CategoryResult(category: category, groups: [], itemIDs: [], bytes: 0)
+        if olderOnly, let days = category.ageFilterDays {
+            let cutoff = Date().addingTimeInterval(-Double(days) * 86_400)
+            r.itemIDs = r.itemIDs.filter { (model.report?.items[$0]?.creationDate ?? Date()) < cutoff }
+        }
+        return r
+    }
+
+    private var ageLabel: String {
+        category.ageFilterDays == 365 ? String(localized: "Older than 1 year") : String(localized: "Older than 30 days")
+    }
 
     var body: some View {
         ZStack(alignment: .bottom) {
@@ -20,6 +32,16 @@ struct CategoryDetailView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 14) {
                     Text(category.subtitle).font(.subheadline).foregroundStyle(.secondary)
+                    if category.ageFilterDays != nil {
+                        Picker("Show", selection: $olderOnly) {
+                            Text("All").tag(false)
+                            Text(ageLabel).tag(true)
+                        }
+                        .pickerStyle(.segmented)
+                        .onChange(of: olderOnly) { _, _ in
+                            if !selected.isEmpty { selected = selected.intersection(Set(result.itemIDs)) }
+                        }
+                    }
                     if result.count == 0 && result.itemIDs.isEmpty {
                         empty
                     } else if category.isGrouped {

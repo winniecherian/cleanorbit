@@ -415,6 +415,12 @@
 			path = PaywallView.swift;
 			sourceTree = "<group>";
 		};
+		CD09D94B079F97383564D506 = {
+			isa = PBXFileReference;
+			lastKnownFileType = net.daringfireball.markdown;
+			path = README.md;
+			sourceTree = "<group>";
+		};
 		D16AE9EBD7CE34B73C9EC254 = {
 			isa = PBXFileReference;
 			lastKnownFileType = text.plist.entitlements;
@@ -610,6 +616,7 @@
 			isa = PBXGroup;
 			children = (
 				D6087B688C36A06A9A5701C6,
+				CD09D94B079F97383564D506,
 				C64F91A36BC1DFFBFBF7BCE4,
 				5A4D0B55973C0984D66E5CC0,
 				5E6A219163DE21BDBA0E8216,

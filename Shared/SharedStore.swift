@@ -13,6 +13,33 @@ enum SharedStore {
         static let reclaimable = "reclaimableBytes"
         static let lastScan = "lastScanDate"
         static let streak = "swipeStreakDays"
+        static let swipeDay = "swipeDay"
+        static let swipesToday = "swipesToday"
+        static let pending = "pendingCategory"
+    }
+
+    static let dailySwipeGoal = 20
+
+    private static var todayKey: String {
+        let c = Calendar.current.dateComponents([.year, .month, .day], from: Date())
+        return "\(c.year ?? 0)-\(c.month ?? 0)-\(c.day ?? 0)"
+    }
+
+    /// Photos reviewed in Swipe today (resets at midnight).
+    static var swipesToday: Int {
+        defaults.string(forKey: Key.swipeDay) == todayKey ? defaults.integer(forKey: Key.swipesToday) : 0
+    }
+
+    static func recordSwipe(_ delta: Int = 1) {
+        let n = max(0, swipesToday + delta)
+        defaults.set(todayKey, forKey: Key.swipeDay)
+        defaults.set(n, forKey: Key.swipesToday)
+    }
+
+    /// A category Siri asked to open (read once by the app).
+    static var pendingCategory: String? {
+        get { defaults.string(forKey: Key.pending) }
+        set { defaults.set(newValue, forKey: Key.pending) }
     }
 
     static var totalFreedBytes: Int64 {

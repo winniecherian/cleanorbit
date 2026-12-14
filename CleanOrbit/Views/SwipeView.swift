@@ -1,4 +1,5 @@
 import SwiftUI
+import WidgetKit
 
 /// Swipe left to bin, right to keep, up to favourite.
 struct SwipeView: View {
@@ -26,6 +27,8 @@ struct SwipeView: View {
     @State private var offset: CGSize = .zero
     @State private var history: [Action] = []
     @State private var sessionCount = 0
+    @State private var today = SharedStore.swipesToday
+    @State private var streak = SharedStore.swipeStreakDays
     @AppStorage("swipe.reviewed") private var reviewedRaw = ""
 
     private var reviewed: Set<String> { Set(reviewedRaw.split(separator: "|").map(String.init)) }
@@ -35,6 +38,7 @@ struct SwipeView: View {
             ZStack {
                 SpaceBackground()
                 VStack(spacing: 16) {
+                    dailyGoal
                     Picker("Source", selection: $source) {
                         ForEach(Source.allCases) { Text($0.title).tag($0) }
                     }
@@ -62,11 +66,15 @@ struct SwipeView: View {
 
                     HStack(spacing: 22) {
                         circleButton("arrow.uturn.backward", .white.opacity(0.7)) { undo() }.disabled(history.isEmpty)
+                            .accessibilityLabel("Undo")
                         circleButton("trash.fill", .pink, big: true) { if let id = deck.first { commit(.bin(id)) } }
                             .accessibilityIdentifier("swipe.bin")
+                            .accessibilityLabel("Move to Safe Bin")
                         circleButton("heart.fill", Theme.sun) { if let id = deck.first { commit(.favorite(id)) } }
+                            .accessibilityLabel("Favourite")
                         circleButton("checkmark", Theme.teal, big: true) { if let id = deck.first { commit(.keep(id)) } }
                             .accessibilityIdentifier("swipe.keep")
+                            .accessibilityLabel("Keep")
                     }
                     Text("\(sessionCount) reviewed · \(bin.count) in Safe Bin").font(.footnote).foregroundStyle(.secondary)
                 }
@@ -76,6 +84,32 @@ struct SwipeView: View {
             .onAppear { if deck.isEmpty { reload() } }
             .onChange(of: source) { _, _ in reload() }
         }
+    }
+
+    /// 1-minute daily habit: 20 photos a day, with a streak.
+    private var dailyGoal: some View {
+        let goal = SharedStore.dailySwipeGoal
+        return HStack(spacing: 12) {
+            ZStack {
+                Circle().stroke(.white.opacity(0.12), lineWidth: 5)
+                Circle().trim(from: 0, to: min(1, Double(today) / Double(goal)))
+                    .stroke(Theme.orbit, style: StrokeStyle(lineWidth: 5, lineCap: .round))
+                    .rotationEffect(.degrees(-90))
+                Image(systemName: today >= goal ? "checkmark" : "hand.draw").font(.caption.bold())
+            }
+            .frame(width: 38, height: 38)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(today >= goal ? String(localized: "Today's goal done") : String(localized: "\(min(today, goal)) of \(goal) today"))
+                    .font(.subheadline.weight(.semibold))
+                if streak > 1 {
+                    Label("\(streak)-day streak", systemImage: "flame.fill").font(.caption).foregroundStyle(Theme.sun)
+                } else {
+                    Text("One minute a day keeps your library tidy").font(.caption).foregroundStyle(.secondary)
+                }
+            }
+            Spacer()
+        }
+        .accessibilityElement(children: .combine)
     }
 
     private func card(_ id: String, isTop: Bool) -> some View {
@@ -145,6 +179,11 @@ struct SwipeView: View {
         if !deck.isEmpty { deck.removeFirst() }
         Haptics.tap()
         updateStreak()
+        SharedStore.recordSwipe()
+        today = SharedStore.swipesToday
+        streak = SharedStore.swipeStreakDays
+        if today == SharedStore.dailySwipeGoal { Haptics.success() }
+        WidgetCenter.shared.reloadAllTimelines()
     }
 
     private func undo() {
@@ -158,6 +197,8 @@ struct SwipeView: View {
         }
         deck.insert(id, at: 0)
         sessionCount = max(0, sessionCount - 1)
+        SharedStore.recordSwipe(-1)
+        today = SharedStore.swipesToday
     }
 
     private func markReviewed(_ id: String) {

@@ -16,6 +16,7 @@ enum Theme {
         case .similar: return .purple
         case .blurry: return .orange
         case .screenshots: return .blue
+        case .expiredScreenshots: return .cyan
         case .forwards: return .green
         case .largeVideos: return .red
         case .screenRecordings: return .indigo

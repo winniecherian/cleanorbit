@@ -7,6 +7,8 @@ struct StorageEntry: TimelineEntry {
     let free: Int64
     let reclaimable: Int64
     let freedSoFar: Int64
+    var swipesToday = 0
+    var streak = 0
 
     var usedFraction: Double { total > 0 ? Double(total - free) / Double(total) : 0 }
 
@@ -28,7 +30,8 @@ struct StorageProvider: TimelineProvider {
     private func current() -> StorageEntry {
         let s = DeviceStorage.capacity()
         return StorageEntry(date: .now, total: s.total, free: s.free,
-                            reclaimable: SharedStore.reclaimableBytes, freedSoFar: SharedStore.totalFreedBytes)
+                            reclaimable: SharedStore.reclaimableBytes, freedSoFar: SharedStore.totalFreedBytes,
+                            swipesToday: SharedStore.swipesToday, streak: SharedStore.swipeStreakDays)
     }
 }
 
@@ -64,8 +67,15 @@ struct StorageWidgetView: View {
                     if entry.reclaimable > 0 {
                         Label("Free up \(ByteFormat.short(entry.reclaimable))", systemImage: "sparkles").font(.subheadline).foregroundStyle(teal)
                     }
-                    if entry.freedSoFar > 0 {
-                        Text("\(ByteFormat.short(entry.freedSoFar)) freed so far").font(.caption).foregroundStyle(.white.opacity(0.7))
+                    Link(destination: URL(string: "cleanorbit://swipe")!) {
+                        HStack(spacing: 4) {
+                            Image(systemName: entry.swipesToday >= SharedStore.dailySwipeGoal ? "checkmark.circle.fill" : "hand.draw")
+                            Text(entry.swipesToday >= SharedStore.dailySwipeGoal
+                                 ? String(localized: "Today's swipe done")
+                                 : String(localized: "Swipe \(min(entry.swipesToday, SharedStore.dailySwipeGoal))/\(SharedStore.dailySwipeGoal) today"))
+                            if entry.streak > 1 { Text("· \(entry.streak)🔥") }
+                        }
+                        .font(.caption).foregroundStyle(.white.opacity(0.8))
                     }
                 }
                 Spacer(minLength: 0)

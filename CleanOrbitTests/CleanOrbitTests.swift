@@ -50,6 +50,45 @@ final class GroupingTests: XCTestCase {
     }
 }
 
+final class SmartRulesTests: XCTestCase {
+    let now = Date(timeIntervalSince1970: 1_800_000_000)   // Jan 2027
+
+    func testOldOTPIsExpiredButFreshOneIsNot() {
+        let text = "Your OTP is 482913. Do not share it."
+        XCTAssertEqual(Grouping.expiry(text: text, captured: now.addingTimeInterval(-5 * 86_400), now: now), .otp)
+        XCTAssertNil(Grouping.expiry(text: text, captured: now.addingTimeInterval(-3600), now: now))
+    }
+
+    func testPastTicketIsExpiredFutureIsNot() {
+        XCTAssertEqual(Grouping.expiry(text: "Boarding pass  Flight AI 540  Gate 12  Date 12 March 2025",
+                                       captured: now.addingTimeInterval(-400 * 86_400), now: now), .ticket)
+        XCTAssertNil(Grouping.expiry(text: "Boarding pass  Flight AI 540  Date 12 March 2030",
+                                     captured: now, now: now))
+        XCTAssertNil(Grouping.expiry(text: "Boarding pass with no printed date", captured: now.addingTimeInterval(-900 * 86_400), now: now))
+    }
+
+    func testReceiptsAreNeverExpired() {
+        XCTAssertNil(Grouping.expiry(text: "Payment successful. Transaction ID 9981. OTP 1234. 1 Jan 2020",
+                                     captured: now.addingTimeInterval(-900 * 86_400), now: now))
+    }
+
+    func testForwardedVideoAndSticker() {
+        XCTAssertTrue(Grouping.isForwardedVideo(filename: "VID-20240101-WA0003.mp4", hasLocation: true, maxSide: 1920, duration: 30, bytes: 9_000_000))
+        XCTAssertTrue(Grouping.isForwardedVideo(filename: "IMG_4411.MP4", hasLocation: false, maxSide: 848, duration: 40, bytes: 4_000_000))
+        XCTAssertFalse(Grouping.isForwardedVideo(filename: "IMG_4412.MOV", hasLocation: true, maxSide: 3840, duration: 40, bytes: 90_000_000))
+        XCTAssertGreaterThanOrEqual(Grouping.forwardScore(filename: "sticker.webp", hasLocation: false, isScreenshot: false,
+                                                          maxSide: 512, textCoverage: 0, isSquare: true), 0.6)
+    }
+
+    func testBestShotPrefersOpenEyesWhenSharpnessIsClose() {
+        let a = Grouping.bestShotScore(sharpness: 120, brightness: 130, faceQuality: 0.2)
+        let b = Grouping.bestShotScore(sharpness: 110, brightness: 130, faceQuality: 0.8)
+        XCTAssertGreaterThan(b, a)
+        XCTAssertGreaterThan(Grouping.bestShotScore(sharpness: 200, brightness: 128, faceQuality: nil),
+                             Grouping.bestShotScore(sharpness: 20, brightness: 128, faceQuality: nil))
+    }
+}
+
 final class MetricsTests: XCTestCase {
     private func image(width: Int, height: Int, _ pixel: (Int, Int) -> UInt8) -> CGImage {
         var data = [UInt8](repeating: 0, count: width * height)

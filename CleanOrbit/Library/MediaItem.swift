@@ -1,5 +1,6 @@
 import Foundation
 import Photos
+import CoreGraphics
 
 /// A lightweight, Sendable snapshot of one photo or video in the library.
 struct MediaItem: Identifiable, Hashable, Sendable {
@@ -51,7 +52,7 @@ extension MediaItem {
             modificationDate: asset.modificationDate,
             isVideo: asset.mediaType == .video,
             isScreenshot: asset.mediaSubtypes.contains(.photoScreenshot),
-            isScreenRecording: asset.mediaType == .video && MediaItem.looksLikeScreenRecording(asset: asset, filename: name),
+            isScreenRecording: asset.mediaType == .video && MediaItem.looksLikeScreenRecording(asset: asset, filename: name, hasLocation: asset.location != nil),
             isLivePhoto: asset.mediaSubtypes.contains(.photoLive),
             isFavorite: asset.isFavorite,
             burstIdentifier: asset.burstIdentifier,
@@ -72,9 +73,16 @@ extension MediaItem {
         return 0
     }
 
-    static func looksLikeScreenRecording(asset: PHAsset, filename: String) -> Bool {
+    /// Native pixel size of this iPhone's screen, set at launch (screen recordings match it exactly).
+    nonisolated(unsafe) static var screenPixels: CGSize = .zero
+
+    static func looksLikeScreenRecording(asset: PHAsset, filename: String, hasLocation: Bool) -> Bool {
         // iOS names screen recordings "RPReplay_Final…".
         let lower = filename.lowercased()
-        return lower.hasPrefix("rpreplay") || lower.contains("screenrecording") || lower.contains("screen recording")
+        if lower.hasPrefix("rpreplay") || lower.contains("screenrecording") || lower.contains("screen recording") { return true }
+        let w = asset.pixelWidth, h = asset.pixelHeight
+        let sw = Int(screenPixels.width), sh = Int(screenPixels.height)
+        guard sw > 0, !hasLocation else { return false }
+        return (w == sw && h == sh) || (w == sh && h == sw)
     }
 }

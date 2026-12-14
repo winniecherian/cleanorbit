@@ -1,4 +1,5 @@
 import SwiftUI
+import StoreKit
 
 @main
 struct CleanOrbitApp: App {
@@ -21,6 +22,7 @@ struct RootView: View {
     @EnvironmentObject var model: AppModel
     @EnvironmentObject var bin: SafeBin
     @Environment(\.scenePhase) private var phase
+    @Environment(\.requestReview) private var requestReview
     @State private var tab = 0
 
     var body: some View {
@@ -40,18 +42,35 @@ struct RootView: View {
             }
         }
         .sheet(isPresented: $model.showPaywall) { PaywallView() }
-        .sheet(isPresented: $model.showFreedCard) { FreedCardView(bytes: model.lastFreedBytes) }
+        .sheet(isPresented: $model.showFreedCard) { FreedCardView(bytes: model.lastFreedBytes, count: model.lastFreedCount) }
         .alert("CleanOrbit", isPresented: Binding(get: { model.message != nil }, set: { if !$0 { model.message = nil } })) {
             Button("OK", role: .cancel) {}
         } message: {
             Text(model.message ?? "")
         }
-        .task { await model.scanIfNeeded() }
+        .task {
+            if model.openPendingCategory() { tab = 0 }
+            await model.scanIfNeeded()
+        }
         .onChange(of: phase) { _, newPhase in
-            if newPhase == .active { model.access = PhotoLibrary.status }
+            if newPhase == .active {
+                model.access = PhotoLibrary.status
+                if model.openPendingCategory() { tab = 0 }
+            }
+        }
+        .onReceive(NotificationCenter.default.publisher(for: .openPendingCategory)) { _ in
+            if model.openPendingCategory() { tab = 0 }
+        }
+        .onChange(of: model.showFreedCard) { _, shown in
+            // Ask for a rating once, only after a clean that freed at least 1 GB.
+            let key = "review.asked"
+            if !shown && model.lastFreedBytes >= 1_000_000_000 && !UserDefaults.standard.bool(forKey: key) && !model.isDemo {
+                UserDefaults.standard.set(true, forKey: key)
+                requestReview()
+            }
         }
         .onOpenURL { url in
-            if url.host == "swipe" { tab = 1 } else if url.host == "bin" { tab = 2 } else { tab = 0 }
+            if url.host == "swipe" { tab = 1 } else if url.host == "bin" { tab = 2 } else { tab = 0; model.homePath = [] }
         }
     }
 }

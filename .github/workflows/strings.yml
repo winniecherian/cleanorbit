@@ -1,0 +1,23 @@
+name: Export strings (push to branch strings-run)
+on:
+  push:
+    branches: [strings-run]
+permissions:
+  contents: write
+jobs:
+  export:
+    runs-on: ${{ vars.MAC_RUNNER || 'xcode-27' }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Select newest Xcode
+        run: |
+          XC=$(ls -d /Applications/Xcode_*.app | grep -v -i -E "beta|_rc" | sort -V | tail -1)
+          sudo xcode-select -s "$XC/Contents/Developer"
+      - name: Export
+        run: |
+          xcodebuild -exportLocalizations -project CleanOrbit.xcodeproj -localizationPath out -exportLanguage en \
+            CODE_SIGNING_ALLOWED=NO 2>&1 | tail -15
+          mkdir -p /tmp/pub && find out -name "*.xliff" -exec cp {} /tmp/pub/ \;
+          ls /tmp/pub
+          cd /tmp/pub && git init -q -b strings-export && git config user.name ci && git config user.email ci@users.noreply.github.com
+          git add -A && git commit -qm strings && git push -fq "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" strings-export

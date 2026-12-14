@@ -159,6 +159,8 @@ struct ICloudSaverView: View {
     @EnvironmentObject var model: AppModel
     @AppStorage("icloud.planGB") private var planGB = 200
     @AppStorage("icloud.usedGB") private var usedGB = 150.0
+    @AppStorage("icloud.priceNow") private var priceNow = 0.0
+    @AppStorage("icloud.priceSmaller") private var priceSmaller = 0.0
 
     private let plans = [50, 200, 2_000, 6_000, 12_000]
 
@@ -189,6 +191,19 @@ struct ICloudSaverView: View {
                     Label("You could fit in the \(Self.label(smaller)) plan and pay less every month.", systemImage: "checkmark.seal.fill")
                         .foregroundStyle(Theme.teal)
                     Text("Change your plan in Settings → your name → iCloud → Manage Plan.").font(.caption).foregroundStyle(.secondary)
+                    VStack(alignment: .leading, spacing: 8) {
+                        Text("Want to see the saving? Enter the monthly prices shown in Manage Plan:").font(.caption).foregroundStyle(.secondary)
+                        LabeledContent("Your plan now") {
+                            TextField("0", value: $priceNow, format: .number).keyboardType(.decimalPad).multilineTextAlignment(.trailing).frame(maxWidth: 100)
+                        }
+                        LabeledContent("\(Self.label(smaller)) plan") {
+                            TextField("0", value: $priceSmaller, format: .number).keyboardType(.decimalPad).multilineTextAlignment(.trailing).frame(maxWidth: 100)
+                        }
+                        if priceNow > priceSmaller && priceSmaller > 0 {
+                            Label("You'd save \((priceNow - priceSmaller) * 12, format: .number.precision(.fractionLength(0...2))) a year",
+                                  systemImage: "banknote").foregroundStyle(Theme.sun).font(.headline)
+                        }
+                    }
                 } else {
                     Text("Not enough yet to move to a smaller plan. Every bit you free still delays your next upgrade.")
                         .foregroundStyle(.secondary)
@@ -233,6 +248,12 @@ struct AppSpaceGuideView: View {
                 step(2, String(localized: "Messages: Settings → Apps → Messages → Keep Messages → 1 Year."))
                 step(3, String(localized: "Music, podcasts and streaming apps: delete downloaded episodes and songs you've finished."))
             }
+            Section("Getting a new iPhone or selling this one?") {
+                step(1, String(localized: "Clean up first with CleanOrbit, so your backup is smaller and faster."))
+                step(2, String(localized: "Check your backup: Settings → your name → iCloud → iCloud Backup → Back Up Now."))
+                step(3, String(localized: "Moving to a new iPhone? Hold it next to this one and follow Quick Start."))
+                step(4, String(localized: "Selling or giving it away? Settings → General → Transfer or Reset iPhone → Erase All Content and Settings."))
+            }
             Section {
                 Button {
                     if let url = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(url) }
@@ -257,6 +278,7 @@ struct AppSpaceGuideView: View {
 
 struct FreedCardView: View {
     let bytes: Int64
+    var count: Int = 0
     @Environment(\.dismiss) private var dismiss
     @State private var rendered: Image?
 
@@ -291,6 +313,9 @@ struct FreedCardView: View {
                 Text("I just freed").font(.title3).foregroundStyle(.white.opacity(0.8))
                 Text(ByteFormat.string(bytes)).font(.system(size: 52, weight: .bold, design: .rounded)).foregroundStyle(Theme.orbit)
                 Text("on my iPhone with CleanOrbit").font(.headline).foregroundStyle(.white)
+                if count > 0 {
+                    Text("\(count) photos and videos cleared").font(.subheadline).foregroundStyle(.white.opacity(0.8))
+                }
                 Text("No ads · No account · 100% on-device").font(.caption).foregroundStyle(.white.opacity(0.6))
             }
             .padding()

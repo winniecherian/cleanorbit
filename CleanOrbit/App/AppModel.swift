@@ -10,6 +10,9 @@ final class AppModel: ObservableObject {
     @Published var scanning = false
     @Published var scanProgress: Double = 0
     @Published var scanStage = ""
+    @Published var scanFoundBytes: Int64 = 0
+    @Published var homePath: [CleanCategory] = []
+    @Published var lastFreedCount = 0
     @Published var message: String?
     @Published var showPaywall = false
     @Published var lastFreedBytes: Int64 = 0
@@ -27,7 +30,18 @@ final class AppModel: ObservableObject {
     var isDemo: Bool { ProcessInfo.processInfo.arguments.contains("-uitest") }
 
     init() {
+        MediaItem.screenPixels = UIScreen.main.nativeBounds.size
         if isDemo { onboarded = true; report = DemoData.report() }
+    }
+
+    /// Opens a category asked for by Siri / Shortcuts. Returns true when it navigated.
+    @discardableResult
+    func openPendingCategory() -> Bool {
+        guard let raw = SharedStore.pendingCategory else { return false }
+        SharedStore.pendingCategory = nil
+        guard let c = CleanCategory(rawValue: raw) else { return false }
+        homePath = [c]
+        return true
     }
 
     // MARK: Access and scanning
@@ -49,13 +63,15 @@ final class AppModel: ObservableObject {
         scanning = true
         scanProgress = 0
         scanStage = String(localized: "Starting…")
+        scanFoundBytes = 0
         let matcher = people.matcher()
         let engine = self.engine
         let result = await Task.detached(priority: .userInitiated) {
-            await engine.run(matcher: matcher) { fraction, stage in
+            await engine.run(matcher: matcher) { fraction, stage, found in
                 Task { @MainActor [weak self] in
                     self?.scanProgress = fraction
                     self?.scanStage = stage
+                    self?.scanFoundBytes = found
                 }
             }
         }.value
@@ -97,15 +113,16 @@ final class AppModel: ObservableObject {
         if !purchases.isPro { allowance.record("delete", count: ids.count) }
         bin.restore(ids)
         removeFromReport(Set(ids))
-        recordFreed(freed)
+        recordFreed(freed, count: ids.count)
         if !purchases.isPro && !bin.ids.isEmpty {
             message = String(localized: "Free plan: 50 deletions a day. Go Pro for unlimited, or come back tomorrow.")
         }
     }
 
-    func recordFreed(_ bytes: Int64) {
+    func recordFreed(_ bytes: Int64, count: Int = 0) {
         guard bytes > 0 else { return }
         lastFreedBytes = bytes
+        lastFreedCount = count
         SharedStore.totalFreedBytes += bytes
         showFreedCard = true
         WidgetCenter.shared.reloadAllTimelines()

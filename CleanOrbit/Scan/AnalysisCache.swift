@@ -8,6 +8,7 @@ final class AnalysisCache: @unchecked Sendable {
         var sharpness: Double
         var brightness: Double
         var textCoverage: Double?
+        var expiry: String?        // Grouping.ExpiryKind raw value, "" when checked and not expired
     }
 
     private var entries: [String: Entry] = [:]

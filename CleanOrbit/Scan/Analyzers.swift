@@ -88,6 +88,25 @@ enum ImageMetrics {
         return min(1, area)
     }
 
+    /// All text in an image, joined by new lines (on-device, fast mode).
+    static func recognizedText(_ image: CGImage) -> String {
+        let request = VNRecognizeTextRequest()
+        request.recognitionLevel = .fast
+        request.usesLanguageCorrection = false
+        let handler = VNImageRequestHandler(cgImage: image, options: [:])
+        do { try handler.perform([request]) } catch { return "" }
+        return (request.results ?? []).compactMap { $0.topCandidates(1).first?.string }.joined(separator: "\n")
+    }
+
+    /// Average face capture quality 0…1 (open eyes, sharp, well lit), or nil when there is no face.
+    static func faceQuality(_ image: CGImage) -> Double? {
+        let request = VNDetectFaceCaptureQualityRequest()
+        let handler = VNImageRequestHandler(cgImage: image, options: [:])
+        do { try handler.perform([request]) } catch { return nil }
+        let values = (request.results ?? []).compactMap { $0.faceCaptureQuality }.map(Double.init)
+        return values.isEmpty ? nil : values.reduce(0, +) / Double(values.count)
+    }
+
     static func featurePrint(_ image: CGImage) -> VNFeaturePrintObservation? {
         let request = VNGenerateImageFeaturePrintRequest()
         let handler = VNImageRequestHandler(cgImage: image, options: [:])

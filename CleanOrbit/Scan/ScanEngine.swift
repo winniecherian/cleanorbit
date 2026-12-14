@@ -40,7 +40,7 @@ final class ScanEngine: @unchecked Sendable {
         var forwardScore: Double = 0.6
     }
 
-    typealias Progress = @Sendable (_ fraction: Double, _ stage: String) -> Void
+    typealias Progress = @Sendable (_ fraction: Double, _ stage: String, _ foundBytes: Int64) -> Void
 
     let tuning: Tuning
     let cache: AnalysisCache
@@ -52,8 +52,8 @@ final class ScanEngine: @unchecked Sendable {
 
     func run(matcher: FaceMatcher, progress: @escaping Progress) async -> ScanReport {
         var report = ScanReport()
-        progress(0.01, String(localized: "Reading your library…"))
-        let all = PhotoLibrary.fetchAllItems { p in progress(0.01 + p * 0.09, String(localized: "Reading your library…")) }
+        progress(0.01, String(localized: "Reading your library…"), 0)
+        let all = PhotoLibrary.fetchAllItems { p in progress(0.01 + p * 0.09, String(localized: "Reading your library…"), 0) }
         for item in all { report.items[item.id] = item }
         report.photoCount = all.filter { !$0.isVideo }.count
         report.videoCount = all.count - report.photoCount
@@ -73,6 +73,12 @@ final class ScanEngine: @unchecked Sendable {
         let live = all.filter { $0.isLivePhoto && $0.pairedVideoBytes > 0 }.sorted { $0.pairedVideoBytes > $1.pairedVideoBytes }
         report.results[.livePhotos] = CategoryResult(category: .livePhotos, groups: [], itemIDs: live.map(\.id),
                                                      bytes: live.reduce(0) { $0 + $1.pairedVideoBytes })
+        let forwardVideos = all.filter {
+            $0.isVideo && !$0.isScreenRecording && !$0.isFavorite &&
+            Grouping.isForwardedVideo(filename: $0.originalFilename, hasLocation: $0.hasLocation,
+                                      maxSide: max($0.pixelWidth, $0.pixelHeight), duration: $0.duration, bytes: $0.bytes)
+        }.map(\.id)
+        var found = report.reclaimableBytes
 
         // 2. Measure every photo (cached between scans).
         let photos = all.filter { !$0.isVideo }
@@ -80,18 +86,25 @@ final class ScanEngine: @unchecked Sendable {
         var measured = 0
         let total = max(1, photos.count)
         await forEachConcurrently(photos, width: 4) { item in
-            guard self.cache[item.cacheKey] == nil, let asset = assetsByID[item.id] else { return }
+            let existing = self.cache[item.cacheKey]
+            if var entry = existing, item.isScreenshot, entry.expiry == nil, let asset = assetsByID[item.id] {
+                entry.expiry = await self.expiryCheck(item, asset)
+                self.cache[item.cacheKey] = entry
+                return
+            }
+            guard existing == nil, let asset = assetsByID[item.id] else { return }
             guard let image = await PhotoLibrary.analysisImage(for: asset, side: self.tuning.analysisSide),
                   let gray = GrayImage(image, maxSide: Int(self.tuning.analysisSide)),
                   let hash = ImageMetrics.dHash(image) else { return }
             var entry = AnalysisCache.Entry(hash: hash, sharpness: ImageMetrics.sharpness(gray: gray),
                                             brightness: ImageMetrics.brightness(gray: gray), textCoverage: nil)
             if self.mightBeForward(item) { entry.textCoverage = ImageMetrics.textCoverage(image) }
+            if item.isScreenshot { entry.expiry = await self.expiryCheck(item, asset) }
             self.cache[item.cacheKey] = entry
         } onEach: {
             measured += 1
             if measured % 40 == 0 {
-                progress(0.10 + 0.55 * Double(measured) / Double(total), String(localized: "Looking at your photos…"))
+                progress(0.10 + 0.55 * Double(measured) / Double(total), String(localized: "Looking at your photos…"), found)
             }
         }
         report.skippedCloudOnly = photos.filter { cache[$0.cacheKey] == nil }.count
@@ -107,6 +120,7 @@ final class ScanEngine: @unchecked Sendable {
         }
         let inDuplicates = Set(duplicateGroups.flatMap(\.removable))
         report.results[.duplicates] = grouped(.duplicates, duplicateGroups, report)
+        found = report.reclaimableBytes
 
         // 4. Bursts.
         var burstGroups: [MediaGroup] = []
@@ -116,7 +130,7 @@ final class ScanEngine: @unchecked Sendable {
         }
 
         // 5. Similar shots: photos taken close together that look alike.
-        progress(0.66, String(localized: "Finding similar shots…"))
+        progress(0.66, String(localized: "Finding similar shots…"), found)
         let candidates = photos
             .filter { !$0.isScreenshot && $0.burstIdentifier == nil && !inDuplicates.contains($0.id) && cache[$0.cacheKey] != nil }
             .sorted { ($0.creationDate ?? .distantPast) < ($1.creationDate ?? .distantPast) }
@@ -125,24 +139,34 @@ final class ScanEngine: @unchecked Sendable {
         for (i, window) in windows.enumerated() {
             for chunk in stride(from: 0, to: window.count, by: tuning.maxWindow).map({ Array(window[$0..<min($0 + tuning.maxWindow, window.count)]) }) {
                 var prints: [VNFeaturePrintObservation?] = []
+                var faces: [String: Double] = [:]
                 for item in chunk {
                     if let a = assetsByID[item.id], let img = await PhotoLibrary.analysisImage(for: a, side: 299) {
                         prints.append(ImageMetrics.featurePrint(img))
+                        if let q = ImageMetrics.faceQuality(img) { faces[item.id] = q }
                     } else { prints.append(nil) }
                 }
                 let clusters = Grouping.clusters(count: chunk.count, threshold: tuning.similarThreshold) { a, b in
                     guard let pa = prints[a], let pb = prints[b] else { return nil }
                     return ImageMetrics.distance(pa, pb)
                 }
-                for c in clusters { similarGroups.append(group(c.map { chunk[$0].id }, report: report)) }
+                for c in clusters {
+                    let g = group(c.map { chunk[$0].id }, report: report, faces: faces)
+                    similarGroups.append(g)
+                    found += g.removable.reduce(0) { $0 + (report.items[$1]?.totalBytes ?? 0) }
+                }
             }
-            if i % 10 == 0 { progress(0.66 + 0.20 * Double(i) / Double(max(1, windows.count)), String(localized: "Finding similar shots…")) }
+            if i % 10 == 0 { progress(0.66 + 0.20 * Double(i) / Double(max(1, windows.count)), String(localized: "Finding similar shots…"), found) }
         }
 
         // 6. Blurry and forwards.
         let inGroups = Set(similarGroups.flatMap(\.itemIDs) + burstGroups.flatMap(\.itemIDs)).union(inDuplicates)
         var blurry: [String] = []
-        var forwards: [String] = []
+        var forwards: [String] = forwardVideos
+        var expired: [String] = []
+        for p in photos where p.isScreenshot && !p.isFavorite {
+            if let kind = cache[p.cacheKey]?.expiry, !kind.isEmpty { expired.append(p.id) }
+        }
         for p in photos where !p.isFavorite && !p.isScreenshot {
             guard let e = cache[p.cacheKey] else { continue }
             if !inGroups.contains(p.id), e.sharpness < tuning.blurSharpness, e.brightness > 25, e.brightness < 235 {
@@ -150,13 +174,14 @@ final class ScanEngine: @unchecked Sendable {
             }
             let score = Grouping.forwardScore(filename: p.originalFilename, hasLocation: p.hasLocation,
                                               isScreenshot: p.isScreenshot, maxSide: max(p.pixelWidth, p.pixelHeight),
-                                              textCoverage: e.textCoverage ?? 0)
+                                              textCoverage: e.textCoverage ?? 0,
+                                              isSquare: p.pixelWidth == p.pixelHeight)
             if score >= tuning.forwardScore { forwards.append(p.id) }
         }
 
         // 7. Protect People: drop suggestions that show a protected face.
         if !matcher.isEmpty {
-            progress(0.88, String(localized: "Checking protected people…"))
+            progress(0.88, String(localized: "Checking protected people…"), found)
             let toCheck = Set(similarGroups.flatMap(\.removable) + burstGroups.flatMap(\.removable) + blurry)
             var protected = Set<String>()
             for id in toCheck {
@@ -172,14 +197,25 @@ final class ScanEngine: @unchecked Sendable {
         report.results[.bursts] = grouped(.bursts, burstGroups, report)
         report.results[.blurry] = flat(.blurry, blurry, report)
         report.results[.forwards] = flat(.forwards, forwards, report)
+        report.results[.expiredScreenshots] = flat(.expiredScreenshots, expired, report)
+        // Expired screenshots are a subset of screenshots: keep them out of the plain list to avoid double counting.
+        let expiredSet = Set(expired)
+        report.results[.screenshots] = flat(.screenshots, screenshots.map(\.id).filter { !expiredSet.contains($0) }, report)
 
         cache.save(keeping: Set(photos.map(\.cacheKey)))
-        progress(1, String(localized: "Done"))
+        progress(1, String(localized: "Done"), report.reclaimableBytes)
         report.date = Date()
         return report
     }
 
     // MARK: Helpers
+
+    /// Reads a screenshot's text and checks whether it is for something already over ("" = not expired).
+    private func expiryCheck(_ item: MediaItem, _ asset: PHAsset) async -> String {
+        guard let img = await PhotoLibrary.analysisImage(for: asset, side: 900) else { return "" }
+        let text = ImageMetrics.recognizedText(img)
+        return Grouping.expiry(text: text, captured: item.creationDate ?? Date())?.rawValue ?? ""
+    }
 
     private func mightBeForward(_ item: MediaItem) -> Bool {
         if item.isScreenshot || item.isLivePhoto || item.isVideo { return false }
@@ -200,9 +236,12 @@ final class ScanEngine: @unchecked Sendable {
         return CategoryResult(category: c, groups: sorted, itemIDs: [], bytes: bytes)
     }
 
-    private func group(_ ids: [String], report: ScanReport) -> MediaGroup {
+    private func group(_ ids: [String], report: ScanReport, faces: [String: Double] = [:]) -> MediaGroup {
         let members = ids.compactMap { report.items[$0] }
-        let scores = members.map { cache[$0.cacheKey]?.sharpness ?? 0 }
+        let scores = members.map { m -> Double in
+            let e = cache[m.cacheKey]
+            return Grouping.bestShotScore(sharpness: e?.sharpness ?? 0, brightness: e?.brightness ?? 128, faceQuality: faces[m.id])
+        }
         let best = Grouping.bestIndex(scores: scores, favorites: members.map(\.isFavorite), bytes: members.map(\.bytes))
         return MediaGroup(id: ids.sorted().joined(separator: ","), itemIDs: members.map(\.id), keep: members[best].id)
     }

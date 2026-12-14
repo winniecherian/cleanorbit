@@ -77,15 +77,69 @@ enum Grouping {
 
     /// Simple "is this a messaging-app forward" score from cheap signals (0…1).
     static func forwardScore(filename: String, hasLocation: Bool, isScreenshot: Bool,
-                             maxSide: Int, textCoverage: Double) -> Double {
+                             maxSide: Int, textCoverage: Double, isSquare: Bool = false) -> Double {
         if isScreenshot { return 0 }
         let name = filename.uppercased()
         if name.contains("-WA") || name.hasPrefix("WHATSAPP") { return 1 }
         var score = 0.0
         if !hasLocation { score += 0.2 }
+        // WhatsApp stickers are 512×512 squares.
+        if isSquare && maxSide == 512 && !hasLocation { score += 0.5 }
         let messagingSides: Set<Int> = [640, 720, 800, 960, 1024, 1080, 1152, 1280, 1440, 1600, 2048]
         if messagingSides.contains(maxSide) { score += 0.25 }
         score += min(0.6, textCoverage * 3)
         return min(1, score)
+    }
+
+    /// Forwarded videos: WhatsApp file names, or short, small, location-less clips in messaging sizes.
+    static func isForwardedVideo(filename: String, hasLocation: Bool, maxSide: Int, duration: Double, bytes: Int64) -> Bool {
+        let name = filename.uppercased()
+        if name.contains("-WA") || name.hasPrefix("WHATSAPP") { return true }
+        let sides: Set<Int> = [352, 480, 640, 848, 854, 960]
+        return !hasLocation && sides.contains(maxSide) && duration < 180 && bytes < 25_000_000
+    }
+
+    /// Best-shot score 0…1: sharpness first, then face quality (eyes open, in focus), then exposure.
+    static func bestShotScore(sharpness: Double, brightness: Double, faceQuality: Double?) -> Double {
+        let sharp = sharpness / (sharpness + 100)
+        let exposure = max(0, 1 - abs(brightness - 128) / 128)
+        if let f = faceQuality { return sharp * 0.55 + f * 0.35 + exposure * 0.10 }
+        return sharp * 0.85 + exposure * 0.15
+    }
+
+    // MARK: Expired screenshots
+
+    enum ExpiryKind: String { case otp, ticket, delivery }
+
+    private static let otpWords = ["one time password", "one-time password", "verification code", "security code", "login code"]
+    private static let ticketWords = ["boarding pass", "boarding", "pnr", "flight", "gate", "e-ticket", "ticket", "train no", "coach",
+                                      "berth", "showtime", "show time", "admit one", "booking id", "seat no", "departure"]
+    private static let deliveryWords = ["out for delivery", "arriving today", "arriving tomorrow", "tracking id", "track order",
+                                        "shipped", "order will be delivered"]
+    // Proof of payment or anything legal is never suggested: people need these later.
+    private static let keepWords = ["receipt", "invoice", "payment successful", "transaction id", "txn", "upi ref", "refund",
+                                    "warranty", "policy", "aadhaar", "pan card", "passport", "licence", "license", "certificate"]
+
+    /// Decides whether a screenshot is for something already over. Conservative on purpose.
+    static func expiry(text raw: String, captured: Date, now: Date = Date()) -> ExpiryKind? {
+        let text = raw.lowercased()
+        if keepWords.contains(where: text.contains) { return nil }
+        let age = now.timeIntervalSince(captured)
+        let isOTP = otpWords.contains(where: text.contains) || text.range(of: "\\botp\\b", options: .regularExpression) != nil
+        if isOTP && age > 2 * 86_400 { return .otp }
+        let isTicket = ticketWords.contains(where: text.contains)
+        let isDelivery = deliveryWords.contains(where: text.contains)
+        guard isTicket || isDelivery else { return nil }
+        if isDelivery && age > 30 * 86_400 { return .delivery }
+        // Tickets need a printed date, and every date must be over at least a day ago.
+        let dates = datesIn(raw)
+        guard !dates.isEmpty, let latest = dates.max(), latest < now.addingTimeInterval(-86_400) else { return nil }
+        return isTicket ? .ticket : .delivery
+    }
+
+    static func datesIn(_ text: String) -> [Date] {
+        guard let detector = try? NSDataDetector(types: NSTextCheckingResult.CheckingType.date.rawValue) else { return [] }
+        let range = NSRange(text.startIndex..., in: text)
+        return detector.matches(in: text, options: [], range: range).compactMap(\.date)
     }
 }

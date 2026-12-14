@@ -1,7 +1,7 @@
 import Foundation
 
 enum CleanCategory: String, CaseIterable, Identifiable, Codable, Sendable {
-    case duplicates, similar, blurry, screenshots, forwards, largeVideos, screenRecordings, livePhotos, bursts
+    case duplicates, similar, blurry, screenshots, expiredScreenshots, forwards, largeVideos, screenRecordings, livePhotos, bursts
 
     var id: String { rawValue }
 
@@ -11,6 +11,7 @@ enum CleanCategory: String, CaseIterable, Identifiable, Codable, Sendable {
         case .similar: return String(localized: "Similar Photos")
         case .blurry: return String(localized: "Blurry Photos")
         case .screenshots: return String(localized: "Screenshots")
+        case .expiredScreenshots: return String(localized: "Expired Screenshots")
         case .forwards: return String(localized: "WhatsApp Forwards")
         case .largeVideos: return String(localized: "Large Videos")
         case .screenRecordings: return String(localized: "Screen Recordings")
@@ -25,7 +26,8 @@ enum CleanCategory: String, CaseIterable, Identifiable, Codable, Sendable {
         case .similar: return String(localized: "Look-alike shots. We pick the best one.")
         case .blurry: return String(localized: "Out of focus or shaky.")
         case .screenshots: return String(localized: "Old screenshots you may not need.")
-        case .forwards: return String(localized: "Good-morning cards, quotes and memes.")
+        case .expiredScreenshots: return String(localized: "OTPs, tickets and delivery updates for things already past.")
+        case .forwards: return String(localized: "Good-morning cards, quotes, memes, stickers and forwarded videos.")
         case .largeVideos: return String(localized: "Biggest videos first. Compress or remove.")
         case .screenRecordings: return String(localized: "Screen recordings you made.")
         case .livePhotos: return String(localized: "Turn into still photos to save space.")
@@ -39,6 +41,7 @@ enum CleanCategory: String, CaseIterable, Identifiable, Codable, Sendable {
         case .similar: return "rectangle.stack"
         case .blurry: return "camera.metering.unknown"
         case .screenshots: return "iphone"
+        case .expiredScreenshots: return "calendar.badge.clock"
         case .forwards: return "arrowshape.turn.up.right"
         case .largeVideos: return "film"
         case .screenRecordings: return "record.circle"
@@ -49,6 +52,15 @@ enum CleanCategory: String, CaseIterable, Identifiable, Codable, Sendable {
 
     /// Categories shown as groups (keep one per group) rather than a flat list.
     var isGrouped: Bool { self == .duplicates || self == .similar || self == .bursts }
+
+    /// Optional "older than" filter shown in the category screen, in days.
+    var ageFilterDays: Int? {
+        switch self {
+        case .screenshots, .screenRecordings: return 30
+        case .largeVideos: return 365
+        default: return nil
+        }
+    }
 
     /// Categories where Protect People hides items that show a protected face.
     var usesFaceProtection: Bool { self == .similar || self == .blurry || self == .bursts }
