@@ -28,7 +28,7 @@ Bands: A (US/UK/Gulf/JP…) $1.99 / $9.99 / $14.99 · B (mid-income) $0.99 / $4.
 
 ## CI
 - `ios.yml`: on push → compile + unit tests. Manual run (workflow_dispatch) → also archive + TestFlight upload (needs ASC secrets); `screenshots: true` runs UI tests and pushes screenshots to the `screenshots` branch.
-- Runner: repository variable `MAC_RUNNER` (default `macos-latest`). Private repo = macOS minutes count 10×; avoid needless pushes.
+- Runner: repository variable `MAC_RUNNER` (default `xcode-27`, same as RainPulse). Private repo = macOS minutes count 10×; avoid needless pushes.
 - `asc-tools.yml`: runs `tools/asc_*.py` (e.g. `asc_setup bundle` registers bundle IDs).
 
 ## IDs
