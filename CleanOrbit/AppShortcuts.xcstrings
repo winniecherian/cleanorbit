@@ -1,0 +1,246 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "Clean my ${target} with ${applicationName}": {
+      "localizations": {
+        "ar": {
+          "stringSet": {
+            "state": "translated",
+            "values": [
+              "نظّف ${target} باستخدام ${applicationName}"
+            ]
+          }
+        },
+        "es": {
+          "stringSet": {
+            "state": "translated",
+            "values": [
+              "Limpiar mis ${target} con ${applicationName}"
+            ]
+          }
+        },
+        "hi": {
+          "stringSet": {
+            "state": "translated",
+            "values": [
+              "${applicationName} से मेरे ${target} साफ़ करो"
+            ]
+          }
+        },
+        "id": {
+          "stringSet": {
+            "state": "translated",
+            "values": [
+              "Bersihkan ${target} saya dengan ${applicationName}"
+            ]
+          }
+        },
+        "ml": {
+          "stringSet": {
+            "state": "translated",
+            "values": [
+              "${applicationName} ഉപയോഗിച്ച് എന്റെ ${target} വൃത്തിയാക്കുക"
+            ]
+          }
+        },
+        "pt-BR": {
+          "stringSet": {
+            "state": "translated",
+            "values": [
+              "Limpar minhas ${target} com ${applicationName}"
+            ]
+          }
+        },
+        "ta": {
+          "stringSet": {
+            "state": "translated",
+            "values": [
+              "${applicationName} மூலம் என் ${target} சுத்தம் செய்"
+            ]
+          }
+        }
+      }
+    },
+    "Clean my photos with ${applicationName}": {
+      "localizations": {
+        "ar": {
+          "stringSet": {
+            "state": "translated",
+            "values": [
+              "نظّف صوري باستخدام ${applicationName}"
+            ]
+          }
+        },
+        "es": {
+          "stringSet": {
+            "state": "translated",
+            "values": [
+              "Limpiar mis fotos con ${applicationName}"
+            ]
+          }
+        },
+        "hi": {
+          "stringSet": {
+            "state": "translated",
+            "values": [
+              "${applicationName} से मेरी फ़ोटो साफ़ करो"
+            ]
+          }
+        },
+        "id": {
+          "stringSet": {
+            "state": "translated",
+            "values": [
+              "Bersihkan foto saya dengan ${applicationName}"
+            ]
+          }
+        },
+        "ml": {
+          "stringSet": {
+            "state": "translated",
+            "values": [
+              "${applicationName} ഉപയോഗിച്ച് എന്റെ ഫോട്ടോകൾ വൃത്തിയാക്കുക"
+            ]
+          }
+        },
+        "pt-BR": {
+          "stringSet": {
+            "state": "translated",
+            "values": [
+              "Limpar minhas fotos com ${applicationName}"
+            ]
+          }
+        },
+        "ta": {
+          "stringSet": {
+            "state": "translated",
+            "values": [
+              "${applicationName} மூலம் என் படங்களைச் சுத்தம் செய்"
+            ]
+          }
+        }
+      }
+    },
+    "Free up space with ${applicationName}": {
+      "localizations": {
+        "ar": {
+          "stringSet": {
+            "state": "translated",
+            "values": [
+              "وفّر المساحة باستخدام ${applicationName}"
+            ]
+          }
+        },
+        "es": {
+          "stringSet": {
+            "state": "translated",
+            "values": [
+              "Liberar espacio con ${applicationName}"
+            ]
+          }
+        },
+        "hi": {
+          "stringSet": {
+            "state": "translated",
+            "values": [
+              "${applicationName} से जगह खाली करो"
+            ]
+          }
+        },
+        "id": {
+          "stringSet": {
+            "state": "translated",
+            "values": [
+              "Kosongkan ruang dengan ${applicationName}"
+            ]
+          }
+        },
+        "ml": {
+          "stringSet": {
+            "state": "translated",
+            "values": [
+              "${applicationName} ഉപയോഗിച്ച് സ്ഥലം ഒഴിവാക്കുക"
+            ]
+          }
+        },
+        "pt-BR": {
+          "stringSet": {
+            "state": "translated",
+            "values": [
+              "Liberar espaço com ${applicationName}"
+            ]
+          }
+        },
+        "ta": {
+          "stringSet": {
+            "state": "translated",
+            "values": [
+              "${applicationName} மூலம் இடத்தைக் காலி செய்"
+            ]
+          }
+        }
+      }
+    },
+    "Show my ${target} in ${applicationName}": {
+      "localizations": {
+        "ar": {
+          "stringSet": {
+            "state": "translated",
+            "values": [
+              "اعرض ${target} في ${applicationName}"
+            ]
+          }
+        },
+        "es": {
+          "stringSet": {
+            "state": "translated",
+            "values": [
+              "Mostrar mis ${target} en ${applicationName}"
+            ]
+          }
+        },
+        "hi": {
+          "stringSet": {
+            "state": "translated",
+            "values": [
+              "${applicationName} में मेरे ${target} दिखाओ"
+            ]
+          }
+        },
+        "id": {
+          "stringSet": {
+            "state": "translated",
+            "values": [
+              "Tampilkan ${target} saya di ${applicationName}"
+            ]
+          }
+        },
+        "ml": {
+          "stringSet": {
+            "state": "translated",
+            "values": [
+              "${applicationName}-ൽ എന്റെ ${target} കാണിക്കുക"
+            ]
+          }
+        },
+        "pt-BR": {
+          "stringSet": {
+            "state": "translated",
+            "values": [
+              "Mostrar minhas ${target} no ${applicationName}"
+            ]
+          }
+        },
+        "ta": {
+          "stringSet": {
+            "state": "translated",
+            "values": [
+              "${applicationName}-இல் என் ${target} காட்டு"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

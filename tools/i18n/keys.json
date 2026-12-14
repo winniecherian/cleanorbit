@@ -1,0 +1,1038 @@
+{
+"CleanOrbit/AppShortcuts.xcstrings": [
+[
+"Clean my ${target} with ${applicationName}",
+"\n          "
+],
+[
+"Clean my photos with ${applicationName}",
+"\n          "
+]
+],
+"CleanOrbit/InfoPlist.xcstrings": [
+[
+"CFBundleDisplayName",
+"CleanOrbit"
+],
+[
+"CFBundleName",
+"CleanOrbit"
+],
+[
+"NSPhotoLibraryAddUsageDescription",
+"CleanOrbit saves the smaller copy of a video or photo you choose to compress back to your library."
+],
+[
+"NSPhotoLibraryUsageDescription",
+"CleanOrbit looks at your photos and videos on your iPhone to find duplicates, blurry shots, screenshots and big videos you can remove. Nothing leaves your phone."
+]
+],
+"Shared/InfoPlist.xcstrings": [
+[
+"CFBundleDisplayName",
+"CleanOrbit"
+],
+[
+"CFBundleName",
+"CleanOrbitWidget"
+]
+],
+"Shared/Localizable.xcstrings": [
+[
+"",
+""
+],
+[
+"%@ free",
+"%@ free"
+],
+[
+"%@ free of %@",
+"%1$@ free of %2$@"
+],
+[
+"%@ freed so far",
+"%@ freed so far"
+],
+[
+"%@ plan",
+"%@ plan"
+],
+[
+"%@, then %@ a year. Cancel any time in Settings. We remind you 2 days before the trial ends.",
+"%1$@, then %2$@ a year. Cancel any time in Settings. We remind you 2 days before the trial ends."
+],
+[
+"%lld",
+"%lld"
+],
+[
+"%lld face samples",
+"%lld face samples"
+],
+[
+"%lld items",
+"%lld items"
+],
+[
+"%lld items waiting in the Safe Bin",
+"%lld items waiting in the Safe Bin"
+],
+[
+"%lld of %lld today",
+"%1$lld of %2$lld today"
+],
+[
+"%lld photos and videos cleared",
+"%lld photos and videos cleared"
+],
+[
+"%lld photos · %lld videos · %lld only in iCloud",
+"%1$lld photos · %2$lld videos · %3$lld only in iCloud"
+],
+[
+"%lld photos · %lld videos · all on this iPhone",
+"%1$lld photos · %2$lld videos · all on this iPhone"
+],
+[
+"%lld reviewed · %lld in Safe Bin",
+"%1$lld reviewed · %2$lld in Safe Bin"
+],
+[
+"%lld%%",
+"%lld%%"
+],
+[
+"%lld-%@ free trial",
+"%1$lld-%2$@ free trial"
+],
+[
+"%lld-day streak",
+"%lld-day streak"
+],
+[
+"0",
+"0"
+],
+[
+"A smaller copy is saved with the same date and place. The original goes to the Safe Bin.",
+"A smaller copy is saved with the same date and place. The original goes to the Safe Bin."
+],
+[
+"Add a person",
+"Add a person"
+],
+[
+"After cleaning",
+"After cleaning"
+],
+[
+"All",
+"All"
+],
+[
+"All caught up",
+"All caught up"
+],
+[
+"Allow Access",
+"Allow Access"
+],
+[
+"Allow Photo Access",
+"Allow Photo Access"
+],
+[
+"Allow photo access",
+"Allow photo access"
+],
+[
+"App Space Guide",
+"App Space Guide"
+],
+[
+"BEST VALUE",
+"BEST VALUE"
+],
+[
+"BIN",
+"BIN"
+],
+[
+"Balanced",
+"Balanced"
+],
+[
+"Best",
+"Best"
+],
+[
+"Best shots and favourites are always kept. Nothing is deleted until you empty the Safe Bin.",
+"Best shots and favourites are always kept. Nothing is deleted until you empty the Safe Bin."
+],
+[
+"Biggest videos first. Compress or remove.",
+"Biggest videos first. Compress or remove."
+],
+[
+"Billed monthly, cancel any time",
+"Billed monthly, cancel any time"
+],
+[
+"Blurry Photos",
+"Blurry Photos"
+],
+[
+"Bursts",
+"Bursts"
+],
+[
+"Cancel",
+"Cancel"
+],
+[
+"Category",
+"Category"
+],
+[
+"Change your plan in Settings → your name → iCloud → Manage Plan.",
+"Change your plan in Settings → your name → iCloud → Manage Plan."
+],
+[
+"Check your backup: Settings → your name → iCloud → iCloud Backup → Back Up Now.",
+"Check your backup: Settings → your name → iCloud → iCloud Backup → Back Up Now."
+],
+[
+"Checking on your iPhone. Nothing is uploaded.",
+"Checking on your iPhone. Nothing is uploaded."
+],
+[
+"Checking protected people…",
+"Checking protected people…"
+],
+[
+"Choose 1–5 clear photos of someone — your children, parents, partner. CleanOrbit will never suggest removing photos where it sees their face. Faces are matched on your iPhone and never uploaded.",
+"Choose 1–5 clear photos of someone — your children, parents, partner. CleanOrbit will never suggest removing photos where it sees their face. Faces are matched on your iPhone and never uploaded."
+],
+[
+"Choose Photos → Full Access.",
+"Choose Photos → Full Access."
+],
+[
+"Clean",
+"Clean"
+],
+[
+"Clean Photos",
+"Clean Photos"
+],
+[
+"Clean a Category",
+"Clean a Category"
+],
+[
+"Clean a category",
+"Clean a category"
+],
+[
+"Clean my photos",
+"Clean my photos"
+],
+[
+"Clean up first with CleanOrbit, so your backup is smaller and faster.",
+"Clean up first with CleanOrbit, so your backup is smaller and faster."
+],
+[
+"Clean-up",
+"Clean-up"
+],
+[
+"CleanOrbit",
+"CleanOrbit"
+],
+[
+"CleanOrbit %@ · by NeuralOrbitX",
+"CleanOrbit %@ · by NeuralOrbitX"
+],
+[
+"CleanOrbit Pro",
+"CleanOrbit Pro"
+],
+[
+"CleanOrbit Pro is active",
+"CleanOrbit Pro is active"
+],
+[
+"CleanOrbit can free",
+"CleanOrbit can free"
+],
+[
+"CleanOrbit finds duplicates, blurry shots, old screenshots, forwards and big videos. You decide what goes.",
+"CleanOrbit finds duplicates, blurry shots, old screenshots, forwards and big videos. You decide what goes."
+],
+[
+"CleanOrbit needs to see your photos and videos to find what you can remove. Everything is checked on your iPhone. Nothing is uploaded.",
+"CleanOrbit needs to see your photos and videos to find what you can remove. Everything is checked on your iPhone. Nothing is uploaded."
+],
+[
+"Close",
+"Close"
+],
+[
+"Compress",
+"Compress"
+],
+[
+"Compress video",
+"Compress video"
+],
+[
+"Contact support",
+"Contact support"
+],
+[
+"Continue",
+"Continue"
+],
+[
+"Convert %lld to still photos",
+"Convert %lld to still photos"
+],
+[
+"Converting…",
+"Converting…"
+],
+[
+"Current plan",
+"Current plan"
+],
+[
+"Delete %lld · free %@",
+"Delete %1$lld · free %2$@"
+],
+[
+"Deleted items stay in Recently Deleted for 30 days",
+"Deleted items stay in Recently Deleted for 30 days"
+],
+[
+"Deleting…",
+"Deleting…"
+],
+[
+"Done",
+"Done"
+],
+[
+"Duplicates",
+"Duplicates"
+],
+[
+"Everything is checked on your iPhone",
+"Everything is checked on your iPhone"
+],
+[
+"Everything is checked on your iPhone. No account, no ads, no uploads. Deleted items stay in Recently Deleted for 30 days.",
+"Everything is checked on your iPhone. No account, no ads, no uploads. Deleted items stay in Recently Deleted for 30 days."
+],
+[
+"Exact copies. One is kept.",
+"Exact copies. One is kept."
+],
+[
+"Expired Screenshots",
+"Expired Screenshots"
+],
+[
+"Family Sharing: one purchase covers up to 6 people",
+"Family Sharing: one purchase covers up to 6 people"
+],
+[
+"Favourite",
+"Favourite"
+],
+[
+"Find this in Settings → your name → iCloud.",
+"Find this in Settings → your name → iCloud."
+],
+[
+"Finding similar shots…",
+"Finding similar shots…"
+],
+[
+"For your privacy, iOS does not let any app look inside other apps. So CleanOrbit can't clean apps for you — but here is the fastest way to do it yourself.",
+"For your privacy, iOS does not let any app look inside other apps. So CleanOrbit can't clean apps for you — but here is the fastest way to do it yourself."
+],
+[
+"Found %@",
+"Found %@"
+],
+[
+"Free plan: %lld of %lld deletions left today. Deleted items stay in Recently Deleted for 30 days.",
+"Free plan: %1$lld of %2$lld deletions left today. Deleted items stay in Recently Deleted for 30 days."
+],
+[
+"Free plan: 50 deletions a day. Go Pro for unlimited, or come back tomorrow.",
+"Free plan: 50 deletions a day. Go Pro for unlimited, or come back tomorrow."
+],
+[
+"Free space without losing anything",
+"Free space without losing anything"
+],
+[
+"Free up",
+"Free up"
+],
+[
+"Free up %@",
+"Free up %@"
+],
+[
+"Free up space in minutes",
+"Free up space in minutes"
+],
+[
+"Get CleanOrbit Pro",
+"Get CleanOrbit Pro"
+],
+[
+"Getting a new iPhone or selling this one?",
+"Getting a new iPhone or selling this one?"
+],
+[
+"Good-morning cards, quotes, memes, stickers and forwarded videos.",
+"Good-morning cards, quotes, memes, stickers and forwarded videos."
+],
+[
+"Help",
+"Help"
+],
+[
+"High quality",
+"High quality"
+],
+[
+"I just freed",
+"I just freed"
+],
+[
+"In Safe Bin",
+"In Safe Bin"
+],
+[
+"In WhatsApp, open Settings → Storage and Data → Manage Storage.",
+"In WhatsApp, open Settings → Storage and Data → Manage Storage."
+],
+[
+"Items you choose to remove wait here. Nothing is deleted until you empty the bin.",
+"Items you choose to remove wait here. Nothing is deleted until you empty the bin."
+],
+[
+"Just %@ a month, billed yearly",
+"Just %@ a month, billed yearly"
+],
+[
+"KEEP",
+"KEEP"
+],
+[
+"Keep",
+"Keep"
+],
+[
+"Keep Pro and do nothing, or cancel any time in Settings → your name → Subscriptions.",
+"Keep Pro and do nothing, or cancel any time in Settings → your name → Subscriptions."
+],
+[
+"Keep the best shot of each burst.",
+"Keep the best shot of each burst."
+],
+[
+"Keep this one",
+"Keep this one"
+],
+[
+"Keeps each photo, drops its short video. Saves about %@.",
+"Keeps each photo, drops its short video. Saves about %@."
+],
+[
+"Large Videos",
+"Large Videos"
+],
+[
+"Lifetime",
+"Lifetime"
+],
+[
+"Live Photos",
+"Live Photos"
+],
+[
+"Look closer",
+"Look closer"
+],
+[
+"Look-alike shots. We pick the best one.",
+"Look-alike shots. We pick the best one."
+],
+[
+"Looking at your photos…",
+"Looking at your photos…"
+],
+[
+"Made %lld still photos. The Live versions are in the Safe Bin.",
+"Made %lld still photos. The Live versions are in the Safe Bin."
+],
+[
+"Manage or cancel subscription",
+"Manage or cancel subscription"
+],
+[
+"Messages: Settings → Apps → Messages → Keep Messages → 1 Year.",
+"Messages: Settings → Apps → Messages → Keep Messages → 1 Year."
+],
+[
+"Monthly",
+"Monthly"
+],
+[
+"More",
+"More"
+],
+[
+"Move %lld to Safe Bin · %@",
+"Move %1$lld to Safe Bin · %2$@"
+],
+[
+"Move to Safe Bin",
+"Move to Safe Bin"
+],
+[
+"Moving to a new iPhone? Hold it next to this one and follow Quick Start.",
+"Moving to a new iPhone? Hold it next to this one and follow Quick Start."
+],
+[
+"Music, podcasts and streaming apps: delete downloaded episodes and songs you've finished.",
+"Music, podcasts and streaming apps: delete downloaded episodes and songs you've finished."
+],
+[
+"Name",
+"Name"
+],
+[
+"No account, no ads, no tracking",
+"No account, no ads, no tracking"
+],
+[
+"No ads · No account · 100% on-device",
+"No ads · No account · 100% on-device"
+],
+[
+"No clear face was found. Try photos where the face is large and well lit.",
+"No clear face was found. Try photos where the face is large and well lit."
+],
+[
+"No one yet",
+"No one yet"
+],
+[
+"No weekly charges. Ever.",
+"No weekly charges. Ever."
+],
+[
+"Not enough yet to move to a smaller plan. Every bit you free still delays your next upgrade.",
+"Not enough yet to move to a smaller plan. Every bit you free still delays your next upgrade."
+],
+[
+"Nothing to clean here",
+"Nothing to clean here"
+],
+[
+"OK",
+"OK"
+],
+[
+"OTPs, tickets and delivery updates for things already past.",
+"OTPs, tickets and delivery updates for things already past."
+],
+[
+"Old screenshots you may not need.",
+"Old screenshots you may not need."
+],
+[
+"Older than 1 year",
+"Older than 1 year"
+],
+[
+"Older than 30 days",
+"Older than 30 days"
+],
+[
+"Oldest first",
+"Oldest first"
+],
+[
+"On this day",
+"On this day"
+],
+[
+"One minute a day keeps your library tidy",
+"One minute a day keeps your library tidy"
+],
+[
+"Open Settings",
+"Open Settings"
+],
+[
+"Open Settings → General → iPhone Storage.",
+"Open Settings → General → iPhone Storage."
+],
+[
+"Opens CleanOrbit to see what you can free up.",
+"Opens CleanOrbit to see what you can free up."
+],
+[
+"Opens one CleanOrbit category so you can review it.",
+"Opens one CleanOrbit category so you can review it."
+],
+[
+"Other quick wins",
+"Other quick wins"
+],
+[
+"Out of focus or shaky.",
+"Out of focus or shaky."
+],
+[
+"Pay once, keep Pro forever",
+"Pay once, keep Pro forever"
+],
+[
+"Pick another source, or come back tomorrow.",
+"Pick another source, or come back tomorrow."
+],
+[
+"Please wait…",
+"Please wait…"
+],
+[
+"Privacy",
+"Privacy"
+],
+[
+"Privacy policy",
+"Privacy policy"
+],
+[
+"Private and honest",
+"Private and honest"
+],
+[
+"Protect People",
+"Protect People"
+],
+[
+"Protect as many people as you like",
+"Protect as many people as you like"
+],
+[
+"Protect more people with Pro",
+"Protect more people with Pro"
+],
+[
+"Protected",
+"Protected"
+],
+[
+"Pull down on the main screen to scan again later.",
+"Pull down on the main screen to scan again later."
+],
+[
+"Put all back",
+"Put all back"
+],
+[
+"Put back",
+"Put back"
+],
+[
+"Random",
+"Random"
+],
+[
+"Reading faces…",
+"Reading faces…"
+],
+[
+"Reading your library…",
+"Reading your library…"
+],
+[
+"Rescan everything from scratch",
+"Rescan everything from scratch"
+],
+[
+"Restore",
+"Restore"
+],
+[
+"Restore purchases",
+"Restore purchases"
+],
+[
+"Review large files and busy chats, and delete what you don't need.",
+"Review large files and busy chats, and delete what you don't need."
+],
+[
+"Run a new scan after adding someone.",
+"Run a new scan after adding someone."
+],
+[
+"Safari: Settings → Apps → Safari → Clear History and Website Data.",
+"Safari: Settings → Apps → Safari → Clear History and Website Data."
+],
+[
+"Safe Bin",
+"Safe Bin"
+],
+[
+"Save",
+"Save"
+],
+[
+"Saved a smaller copy. The original is in the Safe Bin — empty it to free %@.",
+"Saved a smaller copy. The original is in the Safe Bin — empty it to free %@."
+],
+[
+"Scan my photos",
+"Scan my photos"
+],
+[
+"Screen Recordings",
+"Screen Recordings"
+],
+[
+"Screen recordings older than 30 days",
+"Screen recordings older than 30 days"
+],
+[
+"Screen recordings you made.",
+"Screen recordings you made."
+],
+[
+"Screenshots",
+"Screenshots"
+],
+[
+"Screenshots older than 30 days",
+"Screenshots older than 30 days"
+],
+[
+"See free space and how much CleanOrbit can free up.",
+"See free space and how much CleanOrbit can free up."
+],
+[
+"See which apps are biggest",
+"See which apps are biggest"
+],
+[
+"Select All",
+"Select All"
+],
+[
+"Select None",
+"Select None"
+],
+[
+"Selling or giving it away? Settings → General → Transfer or Reset iPhone → Erase All Content and Settings.",
+"Selling or giving it away? Settings → General → Transfer or Reset iPhone → Erase All Content and Settings."
+],
+[
+"Share",
+"Share"
+],
+[
+"Show",
+"Show"
+],
+[
+"Similar Photos",
+"Similar Photos"
+],
+[
+"Smallest",
+"Smallest"
+],
+[
+"Smart Clean",
+"Smart Clean"
+],
+[
+"Someone special",
+"Someone special"
+],
+[
+"Source",
+"Source"
+],
+[
+"Space used: %lld GB",
+"Space used: %lld GB"
+],
+[
+"Start free trial",
+"Start free trial"
+],
+[
+"Starting…",
+"Starting…"
+],
+[
+"Still 100% on your iPhone. No ads, no account.",
+"Still 100% on your iPhone. No ads, no account."
+],
+[
+"Storage",
+"Storage"
+],
+[
+"Storage %lld percent used",
+"Storage %lld percent used"
+],
+[
+"Swipe",
+"Swipe"
+],
+[
+"Swipe %lld/%lld today",
+"Swipe %1$lld/%2$lld today"
+],
+[
+"Tap an app to see its size and its documents and data.",
+"Tap an app to see its size and its documents and data."
+],
+[
+"Tap to choose. Touch and hold a photo to keep it instead.",
+"Tap to choose. Touch and hold a photo to keep it instead."
+],
+[
+"Terms",
+"Terms"
+],
+[
+"The App Store could not verify this purchase.",
+"The App Store could not verify this purchase."
+],
+[
+"The App Store is not reachable right now. Please try again.",
+"The App Store is not reachable right now. Please try again."
+],
+[
+"The photo could not be read.",
+"The photo could not be read."
+],
+[
+"The video could not be compressed.",
+"The video could not be compressed."
+],
+[
+"This item is no longer in your library.",
+"This item is no longer in your library."
+],
+[
+"This video is already small. Compressing would not save space.",
+"This video is already small. Compressing would not save space."
+],
+[
+"Today's goal done",
+"Today's goal done"
+],
+[
+"Today's swipe done",
+"Today's swipe done"
+],
+[
+"Tools",
+"Tools"
+],
+[
+"Try again",
+"Try again"
+],
+[
+"Turn into still photos to save space.",
+"Turn into still photos to save space."
+],
+[
+"Turn off “Save to Photos” in WhatsApp → Settings → Chats so forwards stop filling your camera roll.",
+"Turn off “Save to Photos” in WhatsApp → Settings → Chats so forwards stop filling your camera roll."
+],
+[
+"Turn on “Offload Unused Apps” at the top of iPhone Storage.",
+"Turn on “Offload Unused Apps” at the top of iPhone Storage."
+],
+[
+"Undo",
+"Undo"
+],
+[
+"Unlimited deletions every day",
+"Unlimited deletions every day"
+],
+[
+"Unlimited video compression and Live Photo conversion",
+"Unlimited video compression and Live Photo conversion"
+],
+[
+"Use CleanOrbit's WhatsApp Forwards to clear the ones already saved.",
+"Use CleanOrbit's WhatsApp Forwards to clear the ones already saved."
+],
+[
+"Videos",
+"Videos"
+],
+[
+"Wait for the list to load. The biggest apps are at the top.",
+"Wait for the list to load. The biggest apps are at the top."
+],
+[
+"Want to see the saving? Enter the monthly prices shown in Manage Plan:",
+"Want to see the saving? Enter the monthly prices shown in Manage Plan:"
+],
+[
+"WhatsApp Forwards",
+"WhatsApp Forwards"
+],
+[
+"WhatsApp forwards",
+"WhatsApp forwards"
+],
+[
+"WhatsApp uses lots of space",
+"WhatsApp uses lots of space"
+],
+[
+"Who is this?",
+"Who is this?"
+],
+[
+"Yearly",
+"Yearly"
+],
+[
+"You could fit in the %@ plan and pay less every month.",
+"You could fit in the %@ plan and pay less every month."
+],
+[
+"You would use",
+"You would use"
+],
+[
+"You'd save %@ a year",
+"You'd save %@ a year"
+],
+[
+"Your CleanOrbit trial ends in 2 days",
+"Your CleanOrbit trial ends in 2 days"
+],
+[
+"Your Safe Bin is empty",
+"Your Safe Bin is empty"
+],
+[
+"Your iCloud",
+"Your iCloud"
+],
+[
+"Your library is tidy",
+"Your library is tidy"
+],
+[
+"Your photos count against your iCloud plan. Cleaning up may let you move to a smaller, cheaper plan.",
+"Your photos count against your iCloud plan. Cleaning up may let you move to a smaller, cheaper plan."
+],
+[
+"Your plan now",
+"Your plan now"
+],
+[
+"blurry photos",
+"blurry photos"
+],
+[
+"day",
+"day"
+],
+[
+"days",
+"days"
+],
+[
+"duplicates",
+"duplicates"
+],
+[
+"expired screenshots",
+"expired screenshots"
+],
+[
+"free",
+"free"
+],
+[
+"iCloud Bill Saver",
+"iCloud Bill Saver"
+],
+[
+"iOS removes apps you don't use but keeps their data. Tap the icon to bring one back.",
+"iOS removes apps you don't use but keeps their data. Tap the icon to bring one back."
+],
+[
+"iOS will ask you to confirm. Deleted items stay in Recently Deleted for 30 days.",
+"iOS will ask you to confirm. Deleted items stay in Recently Deleted for 30 days."
+],
+[
+"large videos",
+"large videos"
+],
+[
+"month",
+"month"
+],
+[
+"months",
+"months"
+],
+[
+"on my iPhone with CleanOrbit",
+"on my iPhone with CleanOrbit"
+],
+[
+"screenshots",
+"screenshots"
+],
+[
+"similar photos",
+"similar photos"
+],
+[
+"week",
+"week"
+],
+[
+"weeks",
+"weeks"
+],
+[
+"year",
+"year"
+],
+[
+"years",
+"years"
+],
+[
+"· %lld🔥",
+"· %lld🔥"
+]
+]
+}

@@ -1,5 +1,104 @@
 {
-  "sourceLanguage" : "en",
-  "strings" : {},
-  "version" : "1.0"
+  "sourceLanguage": "en",
+  "strings": {
+    "CFBundleDisplayName": {
+      "shouldTranslate": false
+    },
+    "CFBundleName": {
+      "shouldTranslate": false
+    },
+    "NSPhotoLibraryAddUsageDescription": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يحفظ CleanOrbit في مكتبتك نسخة أصغر من الفيديو أو الصورة التي تختار ضغطها."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CleanOrbit guarda en tu fototeca la copia más pequeña del video o la foto que elijas comprimir."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आप जिस वीडियो या फ़ोटो को कंप्रेस करना चुनते हैं, उसकी छोटी कॉपी CleanOrbit आपकी लाइब्रेरी में सेव करता है।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CleanOrbit menyimpan salinan lebih kecil dari video atau foto yang Anda pilih untuk dikompres ke galeri Anda."
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "നിങ്ങൾ കംപ്രസ് ചെയ്യാൻ തിരഞ്ഞെടുക്കുന്ന വീഡിയോയുടെയോ ഫോട്ടോയുടെയോ ചെറിയ പകർപ്പ് CleanOrbit നിങ്ങളുടെ ലൈബ്രറിയിൽ സേവ് ചെയ്യുന്നു."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O CleanOrbit salva na sua fototeca a cópia menor do vídeo ou da foto que você escolher comprimir."
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "நீங்கள் சுருக்கத் தேர்ந்தெடுக்கும் வீடியோ அல்லது படத்தின் சிறிய நகலை CleanOrbit உங்கள் நூலகத்தில் சேமிக்கிறது."
+          }
+        }
+      }
+    },
+    "NSPhotoLibraryUsageDescription": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يفحص CleanOrbit صورك وفيديوهاتك على جهازك ليجد المكررات والصور الضبابية ولقطات الشاشة والفيديوهات الكبيرة التي يمكنك حذفها. لا يغادر أي شيء هاتفك."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CleanOrbit revisa tus fotos y videos en tu iPhone para encontrar duplicados, fotos borrosas, capturas y videos grandes que puedes eliminar. Nada sale de tu teléfono."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CleanOrbit आपके iPhone पर फ़ोटो और वीडियो देखकर डुप्लिकेट, धुंधली फ़ोटो, स्क्रीनशॉट और बड़े वीडियो ढूंढता है जिन्हें आप हटा सकते हैं। कुछ भी आपके फ़ोन से बाहर नहीं जाता।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CleanOrbit memeriksa foto dan video di iPhone Anda untuk menemukan duplikat, foto buram, tangkapan layar, dan video besar yang bisa dihapus. Tidak ada yang keluar dari ponsel Anda."
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "നിങ്ങൾക്ക് നീക്കാവുന്ന ഡ്യൂപ്ലിക്കേറ്റുകൾ, മങ്ങിയ ഫോട്ടോകൾ, സ്ക്രീൻഷോട്ടുകൾ, വലിയ വീഡിയോകൾ എന്നിവ കണ്ടെത്താൻ CleanOrbit നിങ്ങളുടെ iPhone-ലെ ഫോട്ടോകളും വീഡിയോകളും നോക്കുന്നു. ഒന്നും നിങ്ങളുടെ ഫോണിൽ നിന്ന് പുറത്തുപോകില്ല."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O CleanOrbit analisa suas fotos e vídeos no iPhone para achar duplicatas, fotos desfocadas, capturas e vídeos grandes que você pode remover. Nada sai do seu telefone."
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "நீங்கள் நீக்கக்கூடிய நகல்கள், மங்கலான படங்கள், ஸ்கிரீன்ஷாட்கள், பெரிய வீடியோக்களைக் கண்டறிய CleanOrbit உங்கள் iPhone-இல் உள்ள படங்களையும் வீடியோக்களையும் பார்க்கிறது. எதுவும் உங்கள் போனை விட்டு வெளியே போகாது."
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
 }
