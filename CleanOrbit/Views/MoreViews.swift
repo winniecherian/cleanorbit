@@ -30,7 +30,7 @@ struct MoreView: View {
                 Section("Privacy") {
                     Label("Everything is checked on your iPhone", systemImage: "iphone")
                     Label("No account, no ads, no tracking", systemImage: "hand.raised.fill")
-                    Label("Deleted items stay in Recently Deleted for 30 days", systemImage: "clock.arrow.circlepath")
+                    Label("Deleted items go to Recently Deleted. Empty it in Photos to free the space now.", systemImage: "clock.arrow.circlepath")
                     Link(destination: Links.privacy) { Label("Privacy policy", systemImage: "doc.text") }
                 }
                 Section("Help") {
@@ -189,7 +189,7 @@ struct ICloudSaverView: View {
                 LabeledContent("You would use", value: String(format: "%.0f GB", afterGB))
                 if let smaller = smallerPlan {
                     Label("You could fit in the \(Self.label(smaller)) plan and pay less every month.", systemImage: "checkmark.seal.fill")
-                        .foregroundStyle(Theme.teal)
+                        .foregroundStyle(Theme.accent)
                     Text("Change your plan in Settings → your name → iCloud → Manage Plan.").font(.caption).foregroundStyle(.secondary)
                     VStack(alignment: .leading, spacing: 8) {
                         Text("Want to see the saving? Enter the monthly prices shown in Manage Plan:").font(.caption).foregroundStyle(.secondary)
@@ -268,7 +268,7 @@ struct AppSpaceGuideView: View {
     private func step(_ n: Int, _ text: String) -> some View {
         HStack(alignment: .top, spacing: 12) {
             Text("\(n)").font(.caption.bold()).frame(width: 22, height: 22)
-                .background(Theme.teal.opacity(0.25), in: Circle())
+                .background(Theme.accent.opacity(0.25), in: Circle())
             Text(text).font(.subheadline)
         }
     }
@@ -287,10 +287,11 @@ struct FreedCardView: View {
             SpaceBackground()
             VStack(spacing: 22) {
                 card.frame(width: 320, height: 320)
+                RecentlyDeletedTip().padding(.horizontal, 28)
                 if let rendered {
                     ShareLink(item: rendered, preview: SharePreview("CleanOrbit", image: rendered)) {
                         Label("Share", systemImage: "square.and.arrow.up").frame(maxWidth: .infinity).padding(.vertical, 14)
-                            .background(Theme.orbit, in: Capsule()).foregroundStyle(Theme.deep).fontWeight(.semibold)
+                            .background(Theme.ink, in: Capsule()).foregroundStyle(.white).fontWeight(.semibold)
                     }
                     .padding(.horizontal, 28)
                 }
@@ -307,19 +308,36 @@ struct FreedCardView: View {
 
     private var card: some View {
         ZStack {
-            RoundedRectangle(cornerRadius: 32, style: .continuous).fill(Theme.space)
+            RoundedRectangle(cornerRadius: 32, style: .continuous).fill(Theme.accent)
             VStack(spacing: 10) {
-                Image(systemName: "sparkles").font(.system(size: 40)).foregroundStyle(Theme.sun)
+                Image(systemName: "sparkles").font(.system(size: 40)).foregroundStyle(.white)
                 Text("I just freed").font(.title3).foregroundStyle(.white.opacity(0.8))
-                Text(ByteFormat.string(bytes)).font(.system(size: 52, weight: .bold, design: .rounded)).foregroundStyle(Theme.orbit)
+                Text(ByteFormat.string(bytes)).font(.system(size: 52, weight: .bold, design: .rounded)).foregroundStyle(.white)
                 Text("on my iPhone with CleanOrbit").font(.headline).foregroundStyle(.white)
                 if count > 0 {
                     Text("\(count) photos and videos cleared").font(.subheadline).foregroundStyle(.white.opacity(0.8))
                 }
-                Text("No ads · No account · 100% on-device").font(.caption).foregroundStyle(.white.opacity(0.6))
+                Text("No ads · No account · 100% on-device").font(.caption).foregroundStyle(.white.opacity(0.85))
             }
             .padding()
         }
+    }
+}
+
+/// Deleting only moves items to Photos › Recently Deleted. This says how to free the space now.
+struct RecentlyDeletedTip: View {
+    var body: some View {
+        HStack(alignment: .top, spacing: 12) {
+            Image(systemName: "info.circle.fill").font(.title3).foregroundStyle(Theme.accent)
+            VStack(alignment: .leading, spacing: 4) {
+                Text("One last step to free the space").font(.subheadline.weight(.semibold)).foregroundStyle(Theme.ink)
+                Text("Deleted items are now in Recently Deleted. Open Photos, scroll to Utilities › Recently Deleted, tap Select, then Delete All. Otherwise iOS removes them after 30 days.")
+                    .font(.footnote).foregroundStyle(Theme.muted).fixedSize(horizontal: false, vertical: true)
+            }
+        }
+        .padding(14)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(Theme.accentSoft, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
     }
 }
 

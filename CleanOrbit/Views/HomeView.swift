@@ -24,15 +24,13 @@ struct HomeView: View {
                 }
                 .refreshable { await model.scan() }
             }
-            .navigationTitle("")
+            .navigationTitle("CleanOrbit")
+            .navigationBarTitleDisplayMode(.large)
             .toolbar {
-                ToolbarItem(placement: .topBarLeading) {
-                    Text("CleanOrbit").font(.title2.bold())
-                }
                 ToolbarItem(placement: .topBarTrailing) {
                     if !purchases.isPro {
                         Button { model.showPaywall = true } label: { Image(systemName: "crown.fill") }
-                            .tint(Theme.sun)
+                            .tint(Theme.accent)
                             .accessibilityLabel("CleanOrbit Pro")
                     }
                 }
@@ -60,7 +58,7 @@ struct HomeView: View {
                             .font(.system(size: 46, weight: .bold, design: .rounded)).monospacedDigit()
                         if model.scanFoundBytes > 0 {
                             Text("Found \(ByteFormat.short(model.scanFoundBytes))")
-                                .font(.subheadline.weight(.semibold)).foregroundStyle(Theme.teal)
+                                .font(.subheadline.weight(.semibold)).foregroundStyle(Theme.accent)
                                 .contentTransition(.numericText())
                                 .animation(.easeOut, value: model.scanFoundBytes)
                         }
@@ -70,7 +68,7 @@ struct HomeView: View {
                         Text("Free up").font(.subheadline).foregroundStyle(.secondary)
                         Text(ByteFormat.short(r.reclaimableBytes))
                             .font(.system(size: 46, weight: .bold, design: .rounded))
-                            .foregroundStyle(Theme.orbit)
+                            .foregroundStyle(Theme.accentFill)
                             .accessibilityIdentifier("home.reclaimable")
                     } else {
                         Text(ByteFormat.short(storage.free)).font(.system(size: 40, weight: .bold, design: .rounded))
@@ -95,14 +93,14 @@ struct HomeView: View {
                 PrimaryButton(title: String(localized: "Smart Clean"), symbol: "sparkles") { showSmartClean = true }
                     .accessibilityIdentifier("home.smartClean")
             } else if model.report != nil {
-                Label("Your library is tidy", systemImage: "checkmark.seal.fill").foregroundStyle(Theme.teal)
+                Label("Your library is tidy", systemImage: "checkmark.seal.fill").foregroundStyle(Theme.accent)
             } else {
                 PrimaryButton(title: String(localized: "Scan my photos"), symbol: "sparkles") { Task { await model.scan() } }
             }
 
             if SharedStore.totalFreedBytes > 0 && !model.scanning {
                 Label("\(ByteFormat.short(SharedStore.totalFreedBytes)) freed so far", systemImage: "checkmark.seal.fill")
-                    .font(.footnote.weight(.medium)).foregroundStyle(Theme.teal)
+                    .font(.footnote.weight(.medium)).foregroundStyle(Theme.accent)
             }
         }
         .frame(maxWidth: .infinity)
@@ -123,7 +121,8 @@ struct HomeView: View {
                         if pair.offset < rows.count - 1 { Divider().padding(.leading, 62) }
                     }
                 }
-                .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 22, style: .continuous))
+                .background(Theme.surface, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+                .shadow(color: Theme.ink.opacity(0.06), radius: 2, y: 1)
             }
             if bin.count > 0 {
                 Button { tab = 2 } label: {
@@ -206,7 +205,7 @@ struct SmartCleanView: View {
                                 HStack {
                                     CategoryRow(result: res, title: rowTitle(res.category)).padding(.horizontal, -14)
                                     Image(systemName: chosen.contains(res.category) ? "checkmark.circle.fill" : "circle")
-                                        .font(.title3).foregroundStyle(chosen.contains(res.category) ? Theme.teal : .secondary)
+                                        .font(.title3).foregroundStyle(chosen.contains(res.category) ? Theme.accent : .secondary)
                                 }
                             }
                             .buttonStyle(.plain)

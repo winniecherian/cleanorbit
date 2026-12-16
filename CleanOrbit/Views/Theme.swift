@@ -1,14 +1,18 @@
 import SwiftUI
 
+/// "Porcelain" look: soft grey ground, white cards, ink text, one cobalt accent.
 enum Theme {
-    static let deep = Color(red: 0.06, green: 0.10, blue: 0.27)
-    static let violet = Color(red: 0.24, green: 0.13, blue: 0.52)
-    static let teal = Color(red: 0.20, green: 0.90, blue: 0.80)
-    static let sky = Color(red: 0.35, green: 0.70, blue: 1.00)
-    static let sun = Color(red: 1.00, green: 0.72, blue: 0.35)
-
-    static let orbit = LinearGradient(colors: [teal, sky], startPoint: .leading, endPoint: .trailing)
-    static let space = LinearGradient(colors: [deep, violet], startPoint: .topLeading, endPoint: .bottomTrailing)
+    static let ground = Color(red: 0.957, green: 0.961, blue: 0.969)      // #F4F5F7
+    static let surface = Color.white
+    static let ink = Color(red: 0.078, green: 0.086, blue: 0.110)         // #14161C
+    static let muted = Color(red: 0.357, green: 0.380, blue: 0.439)       // #5B6170
+    static let accent = Color(red: 0.184, green: 0.357, blue: 1.0)        // #2F5BFF
+    static let accentSoft = Color(red: 0.918, green: 0.941, blue: 1.0)    // #EAF0FF
+    static let onAccent = Color.white
+    static let track = Color(red: 0.886, green: 0.902, blue: 0.937)       // #E2E6EF
+    static let reclaim = Color(red: 0.608, green: 0.690, blue: 1.0)       // #9BB0FF, the part you can free
+    static let sun = Color(red: 0.96, green: 0.65, blue: 0.14)            // badges only
+    static let accentFill = accent
 
     static func color(for c: CleanCategory) -> Color {
         switch c {
@@ -26,15 +30,9 @@ enum Theme {
     }
 }
 
-/// The app's space backdrop with a soft glow.
+/// The app's plain light backdrop.
 struct SpaceBackground: View {
-    var body: some View {
-        ZStack {
-            Theme.space
-            RadialGradient(colors: [Theme.teal.opacity(0.22), .clear], center: .top, startRadius: 10, endRadius: 420)
-        }
-        .ignoresSafeArea()
-    }
+    var body: some View { Theme.ground.ignoresSafeArea() }
 }
 
 struct Card<Content: View>: View {
@@ -44,8 +42,8 @@ struct Card<Content: View>: View {
         content
             .padding(padding)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
-            .overlay(RoundedRectangle(cornerRadius: 20, style: .continuous).stroke(.white.opacity(0.08)))
+            .background(Theme.surface, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+            .shadow(color: Theme.ink.opacity(0.06), radius: 2, y: 1)
     }
 }
 
@@ -61,8 +59,8 @@ struct PrimaryButton: View {
             }
             .frame(maxWidth: .infinity)
             .padding(.vertical, 15)
-            .background(Theme.orbit, in: Capsule())
-            .foregroundStyle(Theme.deep)
+            .background(Theme.ink, in: Capsule())
+            .foregroundStyle(.white)
         }
         .buttonStyle(.plain)
     }
@@ -76,14 +74,14 @@ struct StorageRing: View {
 
     var body: some View {
         ZStack {
-            Circle().stroke(.white.opacity(0.10), lineWidth: lineWidth)
+            Circle().stroke(Theme.track, lineWidth: lineWidth)
             Circle()
                 .trim(from: 0, to: max(0.001, min(1, usedFraction)))
-                .stroke(Theme.orbit, style: StrokeStyle(lineWidth: lineWidth, lineCap: .round))
+                .stroke(Theme.accent, style: StrokeStyle(lineWidth: lineWidth, lineCap: .round))
                 .rotationEffect(.degrees(-90))
             Circle()
                 .trim(from: max(0, usedFraction - reclaimFraction), to: max(0.001, min(1, usedFraction)))
-                .stroke(Theme.sun, style: StrokeStyle(lineWidth: lineWidth, lineCap: .round))
+                .stroke(Theme.reclaim, style: StrokeStyle(lineWidth: lineWidth, lineCap: .round))
                 .rotationEffect(.degrees(-90))
         }
         .animation(.easeOut(duration: 0.8), value: usedFraction)

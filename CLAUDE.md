@@ -7,7 +7,8 @@ The owner builds everything with Claude and has no Mac able to run current Xcode
 - Repo is PUBLIC (owner's choice, for free build minutes). Never commit secrets; they live only in GitHub Actions secrets (ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_P8).
 - Honest app: never claim RAM boost, junk/cache cleaning, virus scan or "app cleaner". iOS doesn't allow it. The App Space Guide explains how to do it in Settings instead.
 - Nothing leaves the phone: no servers, no analytics SDKs, no accounts. Privacy label = Data Not Collected.
-- Never delete without the Safe Bin step. Deleting goes through iOS (Recently Deleted, 30 days).
+- Never delete without the Safe Bin step. Deleting goes through iOS (Recently Deleted, 30 days). Always tell people the space is only freed once they empty Photos › Recently Deleted (`RecentlyDeletedTip`).
+- Look: "Porcelain" (chosen 16 Dec 2026) — light only, ground #F4F5F7, white cards, ink #14161C, one cobalt accent #2F5BFF; ink primary buttons. Tokens in `Views/Theme.swift`. Icon = open "C" orbit with a cobalt dot (`tools/make_icon.py`). Home uses a real large navigation title (a toolbar text item gets squeezed to "C…").
 - After adding/removing source files run `python3 tools/generate_project.py` (no Xcode needed).
 
 ## Layout

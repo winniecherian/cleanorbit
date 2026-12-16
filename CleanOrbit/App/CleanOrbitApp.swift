@@ -12,8 +12,8 @@ struct CleanOrbitApp: App {
                 .environmentObject(model.bin)
                 .environmentObject(model.purchases)
                 .environmentObject(model.people)
-                .preferredColorScheme(.dark)
-                .tint(Theme.teal)
+                .preferredColorScheme(.light)
+                .tint(Theme.accent)
         }
     }
 }
@@ -82,7 +82,7 @@ struct AccessView: View {
         ZStack {
             SpaceBackground()
             VStack(spacing: 20) {
-                Image(systemName: "photo.on.rectangle.angled").font(.system(size: 64)).foregroundStyle(Theme.orbit)
+                Image(systemName: "photo.on.rectangle.angled").font(.system(size: 64)).foregroundStyle(Theme.accentFill)
                 Text("Allow photo access").font(.title.bold())
                 Text("CleanOrbit needs to see your photos and videos to find what you can remove. Everything is checked on your iPhone. Nothing is uploaded.")
                     .multilineTextAlignment(.center).foregroundStyle(.secondary)

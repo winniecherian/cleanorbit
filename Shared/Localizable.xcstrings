@@ -2871,48 +2871,94 @@
         }
       }
     },
-    "Deleted items stay in Recently Deleted for 30 days": {
+    "Deleted items are now in Recently Deleted. Open Photos, scroll to Utilities › Recently Deleted, tap Select, then Delete All. Otherwise iOS removes them after 30 days.": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "تبقى العناصر المحذوفة 30 يومًا في المحذوفة مؤخرًا"
+            "value": "العناصر المحذوفة الآن في «المحذوفة مؤخرًا». افتح الصور، ومرّر إلى الأدوات › المحذوفة مؤخرًا، واضغط تحديد ثم حذف الكل. وإلا يحذفها iOS بعد 30 يومًا."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Los elementos borrados quedan 30 días en Eliminado"
+            "value": "Lo eliminado está ahora en Eliminado recientemente. Abre Fotos, baja a Utilidades › Eliminado recientemente, toca Seleccionar y luego Eliminar todo. Si no, iOS lo borrará a los 30 días."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "डिलीट किए गए आइटम 30 दिन तक Recently Deleted में रहते हैं"
+            "value": "हटाए गए आइटम अब \"हाल ही में डिलीट किए गए\" में हैं। Photos खोलें, यूटिलिटीज़ › हाल ही में डिलीट किए गए तक स्क्रॉल करें, चुनें पर टैप करें, फिर सभी डिलीट करें। वरना iOS उन्हें 30 दिन बाद हटा देगा।"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Item yang dihapus tetap 30 hari di Baru Dihapus"
+            "value": "Item yang dihapus kini ada di Baru Dihapus. Buka Foto, gulir ke Utilitas › Baru Dihapus, ketuk Pilih, lalu Hapus Semua. Jika tidak, iOS menghapusnya setelah 30 hari."
           }
         },
         "ml": {
           "stringUnit": {
             "state": "translated",
-            "value": "ഡിലീറ്റ് ചെയ്തവ 30 ദിവസം Recently Deleted-ൽ ഉണ്ടാകും"
+            "value": "നീക്കിയവ ഇപ്പോൾ \"അടുത്തിടെ ഡിലീറ്റ് ചെയ്തവ\"യിലാണ്. Photos തുറന്ന് Utilities › അടുത്തിടെ ഡിലീറ്റ് ചെയ്തവ വരെ സ്ക്രോൾ ചെയ്യുക, Select തൊടുക, തുടർന്ന് Delete All തൊടുക. അല്ലെങ്കിൽ 30 ദിവസത്തിന് ശേഷം iOS അവ നീക്കും."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Itens apagados ficam 30 dias em Apagados"
+            "value": "Os itens apagados estão agora em Apagados. Abra o Fotos, role até Utilitários › Apagados, toque em Selecionar e depois em Apagar Tudo. Caso contrário, o iOS os remove após 30 dias."
           }
         },
         "ta": {
           "stringUnit": {
             "state": "translated",
-            "value": "நீக்கப்பட்டவை 30 நாட்கள் Recently Deleted-இல் இருக்கும்"
+            "value": "நீக்கியவை இப்போது \"சமீபத்தில் நீக்கியவை\" பகுதியில் உள்ளன. Photos-ஐத் திறந்து, Utilities › சமீபத்தில் நீக்கியவை வரை ஸ்க்ரோல் செய்து, Select தட்டி, பிறகு Delete All தட்டுங்கள். இல்லையெனில் 30 நாட்களுக்குப் பிறகு iOS அவற்றை நீக்கும்."
+          }
+        }
+      }
+    },
+    "Deleted items go to Recently Deleted. Empty it in Photos to free the space now.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تنتقل العناصر المحذوفة إلى «المحذوفة مؤخرًا». أفرِغها في تطبيق الصور لتحرير المساحة الآن."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lo eliminado va a Eliminado recientemente. Vacíalo en Fotos para liberar el espacio ya."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "हटाए गए आइटम \"हाल ही में डिलीट किए गए\" में जाते हैं। अभी जगह खाली करने के लिए उसे Photos में खाली करें।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Item yang dihapus masuk ke Baru Dihapus. Kosongkan di Foto untuk mengosongkan ruang sekarang."
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "നീക്കിയവ \"അടുത്തിടെ ഡിലീറ്റ് ചെയ്തവ\"യിലേക്ക് പോകും. ഇപ്പോൾ തന്നെ സ്ഥലം ഒഴിവാക്കാൻ Photos-ൽ അത് കാലിയാക്കുക."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Os itens apagados vão para Apagados. Esvazie essa pasta no Fotos para liberar o espaço agora."
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "நீக்கியவை \"சமீபத்தில் நீக்கியவை\" பகுதிக்குச் செல்லும். இப்போதே இடத்தைக் காலி செய்ய Photos-இல் அதைக் காலி செய்யுங்கள்."
           }
         }
       }
@@ -3101,48 +3147,48 @@
         }
       }
     },
-    "Everything is checked on your iPhone. No account, no ads, no uploads. Deleted items stay in Recently Deleted for 30 days.": {
+    "Everything is checked on your iPhone. No account, no ads, no uploads. Deleted items go to Recently Deleted in Photos. Empty it there to free the space straight away.": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "يتم الفحص كله على جهازك. بلا حساب ولا إعلانات ولا رفع. تبقى العناصر المحذوفة 30 يومًا في المحذوفة مؤخرًا."
+            "value": "يُفحص كل شيء على جهازك. بلا حساب ولا إعلانات ولا رفع. تنتقل العناصر المحذوفة إلى «المحذوفة مؤخرًا» في الصور. أفرِغها هناك لتحرير المساحة فورًا."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Todo se revisa en tu iPhone. Sin cuenta, sin anuncios, sin subidas. Lo borrado queda 30 días en Eliminado."
+            "value": "Todo se revisa en tu iPhone. Sin cuenta, sin anuncios, sin subidas. Lo eliminado va a Eliminado recientemente en Fotos. Vacíalo allí para liberar el espacio al instante."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "सब कुछ आपके iPhone पर जांचा जाता है। कोई खाता नहीं, कोई विज्ञापन नहीं, कोई अपलोड नहीं। डिलीट आइटम 30 दिन Recently Deleted में रहते हैं।"
+            "value": "सब कुछ आपके iPhone पर ही जांचा जाता है। कोई अकाउंट नहीं, कोई विज्ञापन नहीं, कोई अपलोड नहीं। हटाए गए आइटम Photos में \"हाल ही में डिलीट किए गए\" में जाते हैं। तुरंत जगह खाली करने के लिए उसे वहीं खाली करें।"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Semua diperiksa di iPhone Anda. Tanpa akun, tanpa iklan, tanpa unggahan. Item terhapus tetap 30 hari di Baru Dihapus."
+            "value": "Semua diperiksa di iPhone Anda. Tanpa akun, tanpa iklan, tanpa unggahan. Item yang dihapus masuk ke Baru Dihapus di Foto. Kosongkan di sana untuk langsung mengosongkan ruang."
           }
         },
         "ml": {
           "stringUnit": {
             "state": "translated",
-            "value": "എല്ലാം നിങ്ങളുടെ iPhone-ൽ പരിശോധിക്കുന്നു. അക്കൗണ്ടില്ല, പരസ്യമില്ല, അപ്‌ലോഡില്ല. ഡിലീറ്റ് ചെയ്തവ 30 ദിവസം Recently Deleted-ൽ ഉണ്ടാകും."
+            "value": "എല്ലാം നിങ്ങളുടെ iPhone-ൽ തന്നെ പരിശോധിക്കുന്നു. അക്കൗണ്ടില്ല, പരസ്യങ്ങളില്ല, അപ്‌ലോഡില്ല. നീക്കിയവ Photos-ലെ \"അടുത്തിടെ ഡിലീറ്റ് ചെയ്തവ\"യിലേക്ക് പോകും. ഉടനെ സ്ഥലം ഒഴിവാക്കാൻ അവിടെ അത് കാലിയാക്കുക."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tudo é verificado no seu iPhone. Sem conta, sem anúncios, sem envios. Itens apagados ficam 30 dias em Apagados."
+            "value": "Tudo é verificado no seu iPhone. Sem conta, sem anúncios, sem uploads. Os itens apagados vão para Apagados no Fotos. Esvazie essa pasta para liberar o espaço na hora."
           }
         },
         "ta": {
           "stringUnit": {
             "state": "translated",
-            "value": "அனைத்தும் உங்கள் iPhone-இலேயே சரிபார்க்கப்படும். கணக்கு இல்லை, விளம்பரம் இல்லை, பதிவேற்றம் இல்லை. நீக்கப்பட்டவை 30 நாட்கள் Recently Deleted-இல் இருக்கும்."
+            "value": "எல்லாமே உங்கள் iPhone-இலேயே சரிபார்க்கப்படும். கணக்கு இல்லை, விளம்பரம் இல்லை, பதிவேற்றம் இல்லை. நீக்கியவை Photos-இல் \"சமீபத்தில் நீக்கியவை\" பகுதிக்குச் செல்லும். உடனே இடத்தைக் காலி செய்ய அங்கே அதைக் காலி செய்யுங்கள்."
           }
         }
       }
@@ -3515,48 +3561,48 @@
         }
       }
     },
-    "Free plan: %lld of %lld deletions left today. Deleted items stay in Recently Deleted for 30 days.": {
+    "Free plan: %lld of %lld deletions left today. Deleted items go to Photos › Recently Deleted. Empty it there to free the space now.": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "الخطة المجانية: تبقّى %lld من %lld عملية حذف اليوم. تبقى العناصر المحذوفة 30 يومًا في المحذوفة مؤخرًا."
+            "value": "الخطة المجانية: بقي %lld من %lld عمليات حذف اليوم. تنتقل العناصر المحذوفة إلى الصور › المحذوفة مؤخرًا. أفرِغها هناك لتحرير المساحة الآن."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Plan gratis: te quedan %lld de %lld eliminaciones hoy. Lo borrado queda 30 días en Eliminado."
+            "value": "Plan gratis: te quedan %lld de %lld eliminaciones hoy. Lo eliminado va a Fotos › Eliminado recientemente. Vacíalo allí para liberar el espacio ya."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "फ़्री प्लान: आज %lld / %lld डिलीट बाकी। डिलीट आइटम 30 दिन Recently Deleted में रहते हैं।"
+            "value": "फ़्री प्लान: आज %lld डिलीट बाकी हैं (कुल %lld)। हटाए गए आइटम Photos › हाल ही में डिलीट किए गए में जाते हैं। अभी जगह खाली करने के लिए उसे वहीं खाली करें।"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Paket gratis: sisa %lld dari %lld penghapusan hari ini. Item terhapus tetap 30 hari di Baru Dihapus."
+            "value": "Paket gratis: tersisa %lld dari %lld penghapusan hari ini. Item yang dihapus masuk ke Foto › Baru Dihapus. Kosongkan di sana untuk mengosongkan ruang sekarang."
           }
         },
         "ml": {
           "stringUnit": {
             "state": "translated",
-            "value": "സൗജന്യ പ്ലാൻ: ഇന്ന് %lld / %lld ഡിലീറ്റുകൾ ബാക്കി. ഡിലീറ്റ് ചെയ്തവ 30 ദിവസം Recently Deleted-ൽ ഉണ്ടാകും."
+            "value": "സൗജന്യ പ്ലാൻ: ഇന്ന് %lld / %lld ഡിലീറ്റുകൾ ബാക്കി. നീക്കിയവ Photos › അടുത്തിടെ ഡിലീറ്റ് ചെയ്തവയിലേക്ക് പോകും. ഇപ്പോൾ സ്ഥലം ഒഴിവാക്കാൻ അവിടെ അത് കാലിയാക്കുക."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Plano grátis: restam %lld de %lld exclusões hoje. Itens apagados ficam 30 dias em Apagados."
+            "value": "Plano grátis: restam %lld de %lld exclusões hoje. Os itens apagados vão para Fotos › Apagados. Esvazie essa pasta para liberar o espaço agora."
           }
         },
         "ta": {
           "stringUnit": {
             "state": "translated",
-            "value": "இலவசத் திட்டம்: இன்று %lld / %lld நீக்கங்கள் மீதம். நீக்கப்பட்டவை 30 நாட்கள் Recently Deleted-இல் இருக்கும்."
+            "value": "இலவச திட்டம்: இன்று %lld / %lld நீக்கங்கள் மீதம். நீக்கியவை Photos › சமீபத்தில் நீக்கியவை பகுதிக்குச் செல்லும். இப்போதே இடத்தைக் காலி செய்ய அங்கே அதைக் காலி செய்யுங்கள்."
           }
         }
       }
@@ -5903,6 +5949,52 @@
           "stringUnit": {
             "state": "translated",
             "value": "இதே நாளில்"
+          }
+        }
+      }
+    },
+    "One last step to free the space": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "خطوة أخيرة لتحرير المساحة"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un último paso para liberar el espacio"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "जगह खाली करने का एक आखिरी कदम"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Satu langkah lagi untuk mengosongkan ruang"
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "സ്ഥലം ഒഴിവാക്കാൻ ഒരു അവസാന ഘട്ടം"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Um último passo para liberar o espaço"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "இடத்தைக் காலி செய்ய இன்னும் ஒரு படி"
           }
         }
       }
@@ -10645,48 +10737,48 @@
         }
       }
     },
-    "iOS will ask you to confirm. Deleted items stay in Recently Deleted for 30 days.": {
+    "iOS will ask you to confirm. Deleted items go to Photos › Recently Deleted. Empty it there to free the space now, or iOS removes them after 30 days.": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "سيطلب iOS التأكيد. تبقى العناصر المحذوفة 30 يومًا في المحذوفة مؤخرًا."
+            "value": "سيطلب منك iOS التأكيد. تنتقل العناصر المحذوفة إلى الصور › المحذوفة مؤخرًا. أفرِغها هناك لتحرير المساحة الآن، وإلا يحذفها iOS بعد 30 يومًا."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "iOS te pedirá confirmación. Lo borrado queda 30 días en Eliminado."
+            "value": "iOS te pedirá confirmación. Lo eliminado va a Fotos › Eliminado recientemente. Vacíalo allí para liberar el espacio ya, o iOS lo borrará a los 30 días."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "iOS पुष्टि मांगेगा। डिलीट आइटम 30 दिन Recently Deleted में रहते हैं।"
+            "value": "iOS आपसे पुष्टि मांगेगा। हटाए गए आइटम Photos › हाल ही में डिलीट किए गए में जाते हैं। अभी जगह खाली करने के लिए उसे वहीं खाली करें, वरना iOS उन्हें 30 दिन बाद हटा देगा।"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "iOS akan meminta konfirmasi. Item terhapus tetap 30 hari di Baru Dihapus."
+            "value": "iOS akan meminta konfirmasi. Item yang dihapus masuk ke Foto › Baru Dihapus. Kosongkan di sana untuk mengosongkan ruang sekarang, atau iOS menghapusnya setelah 30 hari."
           }
         },
         "ml": {
           "stringUnit": {
             "state": "translated",
-            "value": "iOS സ്ഥിരീകരണം ചോദിക്കും. ഡിലീറ്റ് ചെയ്തവ 30 ദിവസം Recently Deleted-ൽ ഉണ്ടാകും."
+            "value": "iOS സ്ഥിരീകരണം ചോദിക്കും. നീക്കിയവ Photos › അടുത്തിടെ ഡിലീറ്റ് ചെയ്തവയിലേക്ക് പോകും. ഇപ്പോൾ സ്ഥലം ഒഴിവാക്കാൻ അവിടെ അത് കാലിയാക്കുക, അല്ലെങ്കിൽ 30 ദിവസത്തിന് ശേഷം iOS അവ നീക്കും."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "O iOS vai pedir confirmação. Itens apagados ficam 30 dias em Apagados."
+            "value": "O iOS vai pedir confirmação. Os itens apagados vão para Fotos › Apagados. Esvazie essa pasta para liberar o espaço agora, ou o iOS os remove após 30 dias."
           }
         },
         "ta": {
           "stringUnit": {
             "state": "translated",
-            "value": "iOS உறுதிப்படுத்தக் கேட்கும். நீக்கப்பட்டவை 30 நாட்கள் Recently Deleted-இல் இருக்கும்."
+            "value": "iOS உறுதிப்படுத்தக் கேட்கும். நீக்கியவை Photos › சமீபத்தில் நீக்கியவை பகுதிக்குச் செல்லும். இப்போதே இடத்தைக் காலி செய்ய அங்கே அதைக் காலி செய்யுங்கள்; இல்லையெனில் 30 நாட்களுக்குப் பிறகு iOS அவற்றை நீக்கும்."
           }
         }
       }

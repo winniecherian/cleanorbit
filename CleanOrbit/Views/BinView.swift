@@ -12,10 +12,11 @@ struct BinView: View {
                 SpaceBackground()
                 if bin.ids.isEmpty {
                     VStack(spacing: 12) {
-                        Image(systemName: "trash.slash").font(.system(size: 52)).foregroundStyle(Theme.teal)
+                        Image(systemName: "trash.slash").font(.system(size: 52)).foregroundStyle(Theme.accent)
                         Text("Your Safe Bin is empty").font(.headline)
                         Text("Items you choose to remove wait here. Nothing is deleted until you empty the bin.")
                             .font(.footnote).foregroundStyle(.secondary).multilineTextAlignment(.center)
+                        if SharedStore.totalFreedBytes > 0 { RecentlyDeletedTip().padding(.top, 12) }
                     }
                     .padding(30)
                     .frame(maxHeight: .infinity)
@@ -62,14 +63,14 @@ struct BinView: View {
             .accessibilityIdentifier("bin.empty")
             Group {
                 if purchases.isPro {
-                    Text("iOS will ask you to confirm. Deleted items stay in Recently Deleted for 30 days.")
+                    Text("iOS will ask you to confirm. Deleted items go to Photos › Recently Deleted. Empty it there to free the space now, or iOS removes them after 30 days.")
                 } else {
-                    Text("Free plan: \(model.allowance.deletionsLeft) of \(DailyAllowance.freeDeletionsPerDay) deletions left today. Deleted items stay in Recently Deleted for 30 days.")
+                    Text("Free plan: \(model.allowance.deletionsLeft) of \(DailyAllowance.freeDeletionsPerDay) deletions left today. Deleted items go to Photos › Recently Deleted. Empty it there to free the space now.")
                 }
             }
             .font(.caption).foregroundStyle(.secondary).multilineTextAlignment(.center)
         }
         .padding(16)
-        .background(.ultraThinMaterial)
+        .background(.regularMaterial)
     }
 }

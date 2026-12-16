@@ -43,13 +43,13 @@ struct SwipeView: View {
                         ForEach(Source.allCases) { Text($0.title).tag($0) }
                     }
                     .pickerStyle(.menu)
-                    .tint(.white)
+                    .tint(Theme.ink)
 
                     ZStack {
                         if deck.isEmpty {
                             Card {
                                 VStack(spacing: 10) {
-                                    Image(systemName: "sparkles").font(.system(size: 40)).foregroundStyle(Theme.teal)
+                                    Image(systemName: "sparkles").font(.system(size: 40)).foregroundStyle(Theme.accent)
                                     Text("All caught up").font(.headline)
                                     Text("Pick another source, or come back tomorrow.").font(.footnote).foregroundStyle(.secondary)
                                 }
@@ -65,14 +65,14 @@ struct SwipeView: View {
                     .frame(maxHeight: .infinity)
 
                     HStack(spacing: 22) {
-                        circleButton("arrow.uturn.backward", .white.opacity(0.7)) { undo() }.disabled(history.isEmpty)
+                        circleButton("arrow.uturn.backward", Theme.muted) { undo() }.disabled(history.isEmpty)
                             .accessibilityLabel("Undo")
                         circleButton("trash.fill", .pink, big: true) { if let id = deck.first { commit(.bin(id)) } }
                             .accessibilityIdentifier("swipe.bin")
                             .accessibilityLabel("Move to Safe Bin")
                         circleButton("heart.fill", Theme.sun) { if let id = deck.first { commit(.favorite(id)) } }
                             .accessibilityLabel("Favourite")
-                        circleButton("checkmark", Theme.teal, big: true) { if let id = deck.first { commit(.keep(id)) } }
+                        circleButton("checkmark", Theme.accent, big: true) { if let id = deck.first { commit(.keep(id)) } }
                             .accessibilityIdentifier("swipe.keep")
                             .accessibilityLabel("Keep")
                     }
@@ -91,9 +91,9 @@ struct SwipeView: View {
         let goal = SharedStore.dailySwipeGoal
         return HStack(spacing: 12) {
             ZStack {
-                Circle().stroke(.white.opacity(0.12), lineWidth: 5)
+                Circle().stroke(Theme.track, lineWidth: 5)
                 Circle().trim(from: 0, to: min(1, Double(today) / Double(goal)))
-                    .stroke(Theme.orbit, style: StrokeStyle(lineWidth: 5, lineCap: .round))
+                    .stroke(Theme.accentFill, style: StrokeStyle(lineWidth: 5, lineCap: .round))
                     .rotationEffect(.degrees(-90))
                 Image(systemName: today >= goal ? "checkmark" : "hand.draw").font(.caption.bold())
             }
@@ -127,7 +127,7 @@ struct SwipeView: View {
                     .background(LinearGradient(colors: [.clear, .black.opacity(0.6)], startPoint: .top, endPoint: .bottom))
                     .frame(maxWidth: .infinity, alignment: .leading)
                 }
-                .overlay(alignment: .topLeading) { stamp(String(localized: "KEEP"), Theme.teal).opacity(isTop ? Double(max(0, offset.width / 120)) : 0) }
+                .overlay(alignment: .topLeading) { stamp(String(localized: "KEEP"), Theme.accent).opacity(isTop ? Double(max(0, offset.width / 120)) : 0) }
                 .overlay(alignment: .topTrailing) { stamp(String(localized: "BIN"), .pink).opacity(isTop ? Double(max(0, -offset.width / 120)) : 0) }
         }
         .offset(isTop ? offset : .zero)
@@ -159,7 +159,7 @@ struct SwipeView: View {
             Image(systemName: symbol)
                 .font(big ? .title2.bold() : .title3.bold())
                 .frame(width: big ? 66 : 52, height: big ? 66 : 52)
-                .background(.ultraThinMaterial, in: Circle())
+                .background(Theme.surface, in: Circle()).shadow(color: Theme.ink.opacity(0.10), radius: 6, y: 2)
                 .foregroundStyle(color)
         }
         .buttonStyle(.plain)

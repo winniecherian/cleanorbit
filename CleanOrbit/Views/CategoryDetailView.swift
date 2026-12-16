@@ -106,7 +106,7 @@ struct CategoryDetailView: View {
     private var empty: some View {
         Card {
             VStack(spacing: 10) {
-                Image(systemName: "checkmark.circle.fill").font(.system(size: 44)).foregroundStyle(Theme.teal)
+                Image(systemName: "checkmark.circle.fill").font(.system(size: 44)).foregroundStyle(Theme.accent)
                 Text("Nothing to clean here").font(.headline)
                 Text("Pull down on the main screen to scan again later.").font(.footnote).foregroundStyle(.secondary)
             }
@@ -177,7 +177,7 @@ struct CategoryDetailView: View {
                     if compressing == id {
                         ProgressView()
                     } else {
-                        Button("Compress") { askQuality = id }.buttonStyle(.borderedProminent).tint(Theme.teal).foregroundStyle(Theme.deep)
+                        Button("Compress") { askQuality = id }.buttonStyle(.borderedProminent).tint(Theme.accent).foregroundStyle(Theme.onAccent)
                         Button { toggle(id) } label: {
                             Image(systemName: selected.contains(id) ? "checkmark.circle.fill" : "circle")
                         }
@@ -192,7 +192,7 @@ struct CategoryDetailView: View {
         Image(systemName: on ? "checkmark.circle.fill" : "circle")
             .font(.title3)
             .symbolRenderingMode(.palette)
-            .foregroundStyle(on ? Theme.deep : .white, on ? Theme.teal : .black.opacity(0.25))
+            .foregroundStyle(on ? Theme.onAccent : .white, on ? Theme.accent : .black.opacity(0.30))
             .padding(5)
     }
 
@@ -222,7 +222,7 @@ struct CategoryDetailView: View {
         }
         .padding(.horizontal, 16)
         .padding(.vertical, 12)
-        .background(.ultraThinMaterial)
+        .background(.regularMaterial)
     }
 
     private var liveSavings: Int64 { selected.reduce(0) { $0 + (model.report?.items[$1]?.pairedVideoBytes ?? 0) } }

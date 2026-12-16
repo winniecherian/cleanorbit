@@ -35,10 +35,10 @@ struct StorageProvider: TimelineProvider {
     }
 }
 
-private let deep = Color(red: 0.06, green: 0.10, blue: 0.27)
-private let violet = Color(red: 0.24, green: 0.13, blue: 0.52)
-private let teal = Color(red: 0.20, green: 0.90, blue: 0.80)
-private let sky = Color(red: 0.35, green: 0.70, blue: 1.00)
+private let cobalt = Color(red: 0.184, green: 0.357, blue: 1.0)
+private let ink = Color(red: 0.078, green: 0.086, blue: 0.110)
+private let muted = Color(red: 0.357, green: 0.380, blue: 0.439)
+private let track = Color(red: 0.886, green: 0.902, blue: 0.937)
 
 struct StorageWidgetView: View {
     @Environment(\.widgetFamily) private var family
@@ -63,9 +63,9 @@ struct StorageWidgetView: View {
             HStack(spacing: 16) {
                 ring.frame(width: 96, height: 96)
                 VStack(alignment: .leading, spacing: 6) {
-                    Text("\(ByteFormat.short(entry.free)) free").font(.title3.bold()).foregroundStyle(.white)
+                    Text("\(ByteFormat.short(entry.free)) free").font(.title3.bold()).foregroundStyle(ink)
                     if entry.reclaimable > 0 {
-                        Label("Free up \(ByteFormat.short(entry.reclaimable))", systemImage: "sparkles").font(.subheadline).foregroundStyle(teal)
+                        Label("Free up \(ByteFormat.short(entry.reclaimable))", systemImage: "sparkles").font(.subheadline).foregroundStyle(cobalt)
                     }
                     Link(destination: URL(string: "cleanorbit://swipe")!) {
                         HStack(spacing: 4) {
@@ -75,7 +75,7 @@ struct StorageWidgetView: View {
                                  : String(localized: "Swipe \(min(entry.swipesToday, SharedStore.dailySwipeGoal))/\(SharedStore.dailySwipeGoal) today"))
                             if entry.streak > 1 { Text("· \(entry.streak)🔥") }
                         }
-                        .font(.caption).foregroundStyle(.white.opacity(0.8))
+                        .font(.caption).foregroundStyle(muted)
                     }
                 }
                 Spacer(minLength: 0)
@@ -83,19 +83,19 @@ struct StorageWidgetView: View {
         default:
             VStack(spacing: 6) {
                 ring.frame(width: 82, height: 82)
-                Text("\(ByteFormat.short(entry.free)) free").font(.caption.bold()).foregroundStyle(.white)
+                Text("\(ByteFormat.short(entry.free)) free").font(.caption.bold()).foregroundStyle(ink)
             }
         }
     }
 
     private var ring: some View {
         ZStack {
-            Circle().stroke(.white.opacity(0.15), lineWidth: 10)
+            Circle().stroke(track, lineWidth: 10)
             Circle().trim(from: 0, to: max(0.01, entry.usedFraction))
-                .stroke(LinearGradient(colors: [teal, sky], startPoint: .leading, endPoint: .trailing),
+                .stroke(cobalt,
                         style: StrokeStyle(lineWidth: 10, lineCap: .round))
                 .rotationEffect(.degrees(-90))
-            Text("\(Int(entry.usedFraction * 100))%").font(.headline.bold()).foregroundStyle(.white)
+            Text("\(Int(entry.usedFraction * 100))%").font(.headline.bold()).foregroundStyle(ink)
         }
     }
 }
@@ -104,9 +104,7 @@ struct StorageWidget: Widget {
     var body: some WidgetConfiguration {
         StaticConfiguration(kind: "CleanOrbitStorage", provider: StorageProvider()) { entry in
             StorageWidgetView(entry: entry)
-                .containerBackground(for: .widget) {
-                    LinearGradient(colors: [deep, violet], startPoint: .topLeading, endPoint: .bottomTrailing)
-                }
+                .containerBackground(for: .widget) { Color.white }
                 .widgetURL(URL(string: "cleanorbit://home"))
         }
         .configurationDisplayName("Storage")

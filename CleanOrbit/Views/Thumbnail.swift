@@ -15,8 +15,8 @@ struct Thumbnail: View {
             } else if DemoData.isDemoID(id) {
                 LinearGradient(colors: demoColors, startPoint: .topLeading, endPoint: .bottomTrailing)
             } else {
-                Rectangle().fill(.white.opacity(0.06))
-                ProgressView().tint(.white.opacity(0.5))
+                Rectangle().fill(Theme.track)
+                ProgressView().tint(Theme.muted)
             }
         }
         .frame(width: side, height: side)

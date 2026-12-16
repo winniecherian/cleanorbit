@@ -21,7 +21,7 @@ struct PaywallView: View {
                     }
                     Image(systemName: "crown.fill").font(.system(size: 52)).foregroundStyle(Theme.sun)
                     Text("CleanOrbit Pro").font(.largeTitle.bold())
-                    Text("No weekly charges. Ever.").font(.headline).foregroundStyle(Theme.teal)
+                    Text("No weekly charges. Ever.").font(.headline).foregroundStyle(Theme.accent)
 
                     VStack(alignment: .leading, spacing: 10) {
                         perk("infinity", String(localized: "Unlimited deletions every day"))
@@ -83,7 +83,7 @@ struct PaywallView: View {
 
     private func perk(_ symbol: String, _ text: String) -> some View {
         HStack(spacing: 12) {
-            Image(systemName: symbol).frame(width: 26).foregroundStyle(Theme.teal)
+            Image(systemName: symbol).frame(width: 26).foregroundStyle(Theme.accent)
             Text(text).font(.subheadline)
         }
     }
@@ -106,8 +106,8 @@ struct PaywallView: View {
                 Text(p.displayPrice).font(.headline)
             }
             .padding(16)
-            .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 16))
-            .overlay(RoundedRectangle(cornerRadius: 16).stroke(isChosen ? Theme.teal : .white.opacity(0.1), lineWidth: isChosen ? 2 : 1))
+            .background(Theme.surface, in: RoundedRectangle(cornerRadius: 16))
+            .overlay(RoundedRectangle(cornerRadius: 16).stroke(isChosen ? Theme.accent : Theme.track, lineWidth: isChosen ? 2 : 1))
         }
         .buttonStyle(.plain)
         .accessibilityIdentifier("plan.\(p.id)")
