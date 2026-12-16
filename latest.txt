@@ -1,0 +1,8 @@
+run 11 edad2e4
+HTTP 200 3 builds
+20 2026-12-15T21:34:03-08:00 VALID  usesEncryption False internal: IN_BETA_TESTING external: READY_FOR_BETA_SUBMISSION
+18 2026-12-14T10:46:26-08:00 VALID  usesEncryption False internal: IN_BETA_TESTING external: READY_FOR_BETA_SUBMISSION
+11 2026-12-14T06:13:55-08:00 VALID  usesEncryption False internal: IN_BETA_TESTING external: READY_FOR_BETA_SUBMISSION
+prerelease versions: ['1.0']
+group Owner internal True allBuilds True
+exit 0
